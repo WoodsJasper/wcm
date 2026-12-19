@@ -1,6 +1,6 @@
 import {models} from './modelInfo.js'
 import React, {useLayoutEffect, useRef, useState} from 'react'
-import {ArrowLeft, Clapperboard, Check, ChevronLeft, ChevronRight, Heart, Maximize2, Video, X} from 'lucide-react'
+import {ArrowLeft, ArrowUpRight, Clapperboard, Check, ChevronLeft, ChevronRight, Heart, Maximize2, Video, X} from 'lucide-react'
 import {money, monthly, carName, mi, go} from './utils.js'
 import {CarCard} from './Inventory.jsx'
 import './vehicle.css'
@@ -23,6 +23,40 @@ function Viewer({name, close, children}) {
   </dialog>
 }
 
+function PhotoStrip({car, index, setIndex, active}) {
+  const rail = useRef(null)
+  useLayoutEffect(() => {
+    const node = rail.current
+    if (!active) return
+    const align = () => {
+      const button = node.children[index]
+      // Keep the photo in view without scrolling the whole page or its dialog.
+      const left = button.offsetLeft, right = left + button.offsetWidth
+      if (left < node.scrollLeft || right > node.scrollLeft + node.clientWidth) {
+        node.scrollLeft = left - (node.clientWidth - button.offsetWidth) / 2
+      }
+    }
+    align()
+    const observer = new ResizeObserver(align)
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [index, active])
+  return <div className="wv-strip">
+    {car.photoGroups?.length > 0 && <div className="wv-groups" role="group" aria-label="Photo categories">
+      {car.photoGroups.map(({label, start, count}) =>
+        <button key={label} onClick={() => setIndex(start)} aria-pressed={index >= start && index < start + count}>
+          {label}<span aria-hidden="true">{count}</span>
+        </button>)}
+    </div>}
+    <div className="wv-thumbs" ref={rail}>
+      {car.images.map((src,i) => <button key={src} aria-label={'Show photo ' + (i+1)}
+        aria-current={i === index ? 'true' : undefined} tabIndex={i === index ? 0 : -1} onClick={() => setIndex(i)}>
+        <img src={src} alt="" loading={i<10||Math.abs(i-index)<6?"eager":"lazy"} decoding="async" draggable={false}/>
+      </button>)}
+    </div>
+  </div>
+}
+
 function Gallery({car}) {
   const [index, setIndex] = useState(0)
   const [full, setFull] = useState(false)
@@ -33,7 +67,10 @@ function Gallery({car}) {
   function onKeys(e) {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
     e.preventDefault()
-    change(e.key === 'ArrowLeft' ? -1 : 1)
+    const dir = e.key === 'ArrowLeft' ? -1 : 1
+    change(dir)
+    const rail = e.target.closest('.wv-thumbs')
+    if (rail) rail.children[(index + count + dir) % count].focus({preventScroll:true})
   }
   function endSwipe(e) {
     const first = start.current
@@ -57,12 +94,7 @@ function Gallery({car}) {
           <button className="wv-next" aria-label="Next photo" onClick={() => change(1)}><ChevronRight size={21}/></button>
         </>}
       </div>
-      <div className="wv-thumbs">
-        {car.images.map((src,i) => <button key={src} aria-label={'Show photo ' + (i+1)}
-          aria-current={i === index ? 'true' : undefined} onClick={() => setIndex(i)}>
-          <img src={src} alt="" draggable={false}/>
-        </button>)}
-      </div>
+      <PhotoStrip car={car} index={index} setIndex={setIndex} active={expanded === full}/>
     </>
   }
   return <section className="wv-gallery" aria-label="Vehicle photos" onKeyDown={onKeys}>
@@ -101,6 +133,9 @@ function Summary({car,open}) {
       {!available && <button className="btn outline" onClick={() => go('cars')}>Browse stock</button>}
     </div>
     {available && car.price >= 250 && <p className="wv-small wv-disclaimer">Demo reservation. No payment is taken.</p>}
+    {car.listing && <a className="wv-dealer" href={car.listing} target="_blank" rel="noopener noreferrer">
+      View dealer listing <ArrowUpRight size={17} aria-hidden="true"/>
+    </a>}
     {available && <div className="wv-exchange"><span>Part exchange</span>
       <button className="wv-link" onClick={() => open('sell',car)}>Value your car</button></div>}
   </div>

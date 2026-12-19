@@ -14,7 +14,7 @@ assert.equal(selectCars(stock,{make:'Peugeot',max:20000})[0].id,'7921047')
 for(const car of stock){for(const file of car.images)assert(fs.existsSync('dist/'+file))}
 for(const id of featuredIds){
  assert(stock.some(c=>c.id===id))
- for(const suffix of ['','-phone'])for(const ext of ['.mp4','.jpg'])assert(fs.statSync('dist/films/'+id+suffix+ext).size>10000)
+ for(const suffix of id==='7921047'?['']:['','-phone'])for(const ext of ['.mp4',id==='7921047'?'.webp':'.jpg'])assert(fs.statSync('dist/films/'+id+suffix+ext).size>10000)
 }
 let port=String(14800+Math.floor(Math.random()*600))
 let child=spawn(process.execPath,['serve.mjs'],{env:{...process.env,PORT:port}})
@@ -22,7 +22,7 @@ let b
 try{
 await once(child.stdout,'data')
 const local='http://127.0.0.1:'+port+'/'
-b=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome',args:process.platform==='darwin'?['--use-angle=metal']:[]})
+b=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome',args:process.platform==='darwin'?['--disable-audio-output','--disable-accelerated-video-decode']:[]})
 const ctx=await b.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'})
 const issues=[]
 const p=await ctx.newPage()
@@ -41,12 +41,12 @@ for(const width of [1440,390]){
  for(const id of featuredIds){
   await go('showroom/'+id)
   const v=p.locator('.garage video')
-  const path=id+(width===390?'-phone':'')+'.mp4'
+  const path=id+(width===390&&id!=='7921047'?'-phone':'')+'.mp4'
   assert((await v.getAttribute('src')).endsWith(path))
   await get('Play film').click()
   await p.waitForFunction(()=>document.querySelector('video')?.currentTime>.05)
   const meta=await v.evaluate(v=>[v.duration,v.videoWidth,v.videoHeight,v.muted,v.loop,v.playsInline])
-  assert.equal(meta[0],28);assert.equal(meta[1]>meta[2],width>390);assert(meta.slice(3).every(Boolean))
+  assert.equal(meta[0],id==='7921047'?12:28);assert.equal(meta[1]>meta[2],width>390||id==='7921047');assert(meta.slice(3).every(Boolean))
   await get('Pause film').click()
   await p.waitForFunction(()=>document.querySelector('video').paused)
  }
@@ -58,16 +58,21 @@ for (const [width,height] of [[568,320],[667,375],[844,390],[926,428]]){
  const [film,details,playback,buy]=await p.evaluate(()=>['.film-window','.garage-specs','.camera-tools','.hero-act'].map(s=>document.querySelector(s).getBoundingClientRect().toJSON()))
  assert(playback.bottom<=height&&buy.bottom<=height,'Landscape controls clipped at '+width)
  assert(film.x+film.width*.15>details.right,'Landscape text overlaps vehicle at '+width)
+ assert(await p.locator('.rail-choice').evaluateAll(tiles=>tiles.every(tile=>[...tile.querySelectorAll('.rail-label>*')].every(label=>label.getBoundingClientRect().right<=tile.getBoundingClientRect().right+1))),'Landscape selector labels fit at '+width)
  await fit('landscape '+width)
 }
 await p.setViewportSize({width:1440,height:900})
 await go('showroom/8439397')
 await get('Show Peugeot 206 GTi 180').click()
-await p.waitForSelector('.featured-copy h1:text("206 GTi 180")')
+await p.waitForSelector('.featured-copy h1:text("Peugeot 206")')
 await p.waitForTimeout(300)
 await shot('peugeot')
 await get('Save car').click()
 await get('Cinema view').click()
+await p.waitForSelector('dialog.cinema[open]')
+await p.waitForFunction(()=>{const v=document.querySelector('.cinema video');return v?.currentTime>.05 && v.getVideoPlaybackQuality().totalVideoFrames>2})
+const ignition=await p.locator('.cinema video').evaluate(v=>[Math.round(v.duration),v.videoWidth,v.videoHeight,v.controls])
+assert.deepEqual(ignition,[20,1920,1080,true])
 await p.keyboard.press('Tab')
 assert(await p.evaluate(()=>document.activeElement.closest('.cinema')!=null))
 await p.keyboard.press('Escape')
@@ -76,7 +81,12 @@ await p.waitForSelector('.wv-page')
 await shot('vehicle')
 await get('Open full-screen gallery').click()
 await p.keyboard.press('ArrowRight')
-assert.match(await p.locator('.wv-viewer .wv-count').innerText(),/2.+8/)
+assert.equal(await p.locator('.wv-viewer .wv-count').innerText(),'2 / 48')
+for(const [name,idx] of [['Interior',13],['Details',30],['Exterior',1]]) {
+ await p.locator('.wv-viewer').getByRole('button',{name,exact:true}).click()
+ assert.equal(await p.locator('.wv-viewer .wv-count').innerText(),idx+' / 48')
+ await p.waitForFunction(()=>document.querySelector('.wv-viewer .wv-stage img').naturalWidth>0)
+}
 await p.keyboard.press('Escape')
 await go('cars?max=20000')
 assert.equal(await p.locator('.wi-card').count(),selectCars(stock,{max:20000}).length)
@@ -126,7 +136,7 @@ for(const width of [320,390,768,1024,1536]){
 }
 if(process.env.WCM_OFFLINE){
  const file=pathToFileURL(process.env.WCM_OFFLINE).href
- await p.goto(file);await p.waitForSelector('.garage video');await get('Show Peugeot 206 GTi 180').click();await p.waitForTimeout(500)
+ await p.goto(file);await p.waitForSelector('.garage video');await p.waitForTimeout(500)
  await get('Play film').click()
  await p.waitForFunction(()=>document.querySelector('video')?.currentTime>.1)
  await shot('offline')
@@ -134,5 +144,5 @@ if(process.env.WCM_OFFLINE){
  assert(await p.locator('.wv-stage img').evaluate(i=>i.naturalWidth>0))
 }
 assert.deepEqual(issues,[])
-console.log('PASS • inventory, 8 continuous portrait and landscape films, navigation, comparison, gallery, finance, cross-tab reservation, dealer release, 55 route and width checks and 4 phone landscape checks.')
+console.log('PASS • inventory, 7 showroom loops and 20-second feature, navigation, comparison, gallery, finance, cross-tab reservation, dealer release, 55 route and width checks and 4 phone landscape checks.')
 }finally{await b?.close();child.kill()}

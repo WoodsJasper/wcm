@@ -37,4 +37,4 @@ export const models={
     ]
   }
 }
-export const featuredIds=['8439397','7921047','8430836','8361107']
+export const featuredIds=['7921047','8439397','8430836','8361107']

@@ -6,9 +6,11 @@ import {access} from 'node:fs/promises'
 for(const car of stock) for(const img of car.images) await access('public/'+img)
 for(const id of featuredIds){
  if(!stock.some(car=>car.id===id))throw Error('Missing featured vehicle '+id)
- for(const variant of ['','-phone'])for(const ext of ['.mp4','.jpg'])await access('public/films/'+id+variant+ext)
- for(const kind of ['mask','small'])await access('public/shots/'+models[id].id+'-'+kind+'.webp')
+ for(const variant of id==='7921047'?['']:['','-phone'])for(const ext of ['.mp4',id==='7921047'?'.webp':'.jpg'])await access('public/films/'+id+variant+ext)
+ for(const kind of ['mask','small','cutout'])await access('public/shots/'+models[id].id+'-'+kind+'.webp')
 }
+await access('public/films/7921047-ignition.mp4')
+await access('public/assets/west-coast.webp')
 await rm('dist',{force:true,recursive:true})
 await mkdir('dist',{recursive:true})
 await cp('public','dist',{recursive:true})

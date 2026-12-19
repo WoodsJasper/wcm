@@ -14,7 +14,7 @@ for(const dir of ['assets','shots','films','cars']){
 }
 const css=fs.readFileSync('dist/showroom.css','utf8').replace(/url\(["']?(\.\/assets\/[^"')]+)["']?\)/g,(match,k)=>assets[k]?'url('+assets[k]+')':match)
 const js=fs.readFileSync('dist/showroom.js','utf8').replace(/<\/script/gi,'<\\/script')
-const html=fs.readFileSync('dist/index.html','utf8').replace(/<link rel="preload".*\n/,'').replace('./assets/west-coast-motors.jpg',assets['./assets/west-coast-motors.jpg']).replace(/<link rel="stylesheet".*/,()=>'<style>'+css+'</style>').replace(/<script src=.*\n/,'').split('</body>')[0]
+const html=fs.readFileSync('dist/index.html','utf8').replace(/<link rel="preload".*\n/g,'').replace('./assets/west-coast-motors.jpg',assets['./assets/west-coast-motors.jpg']).replace(/<link rel="stylesheet".*/,()=>'<style>'+css+'</style>').replace(/<script src=.*\n/,'').split('</body>')[0]
 const file=fs.openSync(target,'w')
 try{
  fs.writeSync(file,html+'<script>window.__WCM='+JSON.stringify(assets)+';window.__WCM.credits=URL.createObjectURL(new Blob(['+JSON.stringify(fs.readFileSync('dist/credits.txt','utf8'))+'],{type:"text/plain;charset=utf-8"}));</script>')

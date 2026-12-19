@@ -150,9 +150,10 @@ export default function Inventory({cars,filters={},saved,toggle,showroom}) {
   if (Object.keys(sorts).includes(filters.sort)) results.sort(sorts[filters.sort])
   const monthlyMode = isMonthly(filters)
   return <div className="wrap wi-page">
-    <div className="wi-title"><h1>Cars for sale</h1>
+    <div className="wi-title"><h1>Our cars</h1>
       <a href="#/saved" className="wi-link"><Heart size={17}/> Saved ({saved.length})</a>
     </div>
+    <p className="wi-stock-note">A selection from Dalry. <a href="https://www.wcmotors.co.uk/used-cars" target="_blank" rel="noreferrer">See all stock on the dealer site</a></p>
     <SearchBar key={JSON.stringify(filters)} cars={listings} filters={filters}/>
     <div className="wi-tools">
       <span role="status">{count(results.length)}</span>

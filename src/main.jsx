@@ -8,7 +8,9 @@ import Journey from './Journey.jsx'
 import Desk from './Desk.jsx'
 import Inventory,{Saved,CarCard} from './Inventory.jsx'
 import Vehicle from './Vehicle.jsx'
-import Showroom from './Showroom.jsx'
+import Showroom, {Film} from './Showroom.jsx'
+import {featuredIds} from './modelInfo.js'
+import './finish.css'
 
 const asset=url=>window.__WCM?.[url]||url
 const key='wcm-demo-v2'
@@ -22,9 +24,9 @@ const makeDemo=()=>({
 function loadState(){try{const s=JSON.parse(localStorage.getItem(key));if(s?.edits&&Array.isArray(s.saved)&&Array.isArray(s.leads))return s}catch{}return null}
 function route(){return location.hash.replace(/^#\/?/,'')}
 function Brand(){return <a href="#/" className="wordmark" aria-label="West Coast Motors home">
-  <img src={asset('./assets/west-coast-motors.jpg')} alt="West Coast Motors"/>
+  <img src={asset('./assets/west-coast.webp')} alt="West Coast Motors"/>
 </a>}
-const links=[['','Showroom'],['cars','All cars'],['sell','Sell your car'],['finance','Finance'],['about','About us'],['contact','Contact']]
+const links=[['','Showroom'],['cars','Our cars'],['sell','Sell your car'],['finance','Finance'],['about','About us'],['contact','Contact']]
 function Header({page,saved,open}){
   const [expanded,setExpanded]=useState(false)
   const dialog=useRef(null)
@@ -32,7 +34,7 @@ function Header({page,saved,open}){
   const list=links.map(([k,value])=><a key={k} href={'#/'+k} aria-current={page===k?'page':undefined} onClick={()=>setExpanded(false)}>{value}</a>)
   return <header className={'topbar wrap '+(!page?'overlay':'')}>
     <Brand/><nav aria-label="Main">{list}</nav><div className="utilities">
-    <a className="header-call" href={phone} aria-label="Call West Coast Motors on 01294 443333"><Phone size={18}/><span>01294 443333</span></a>
+    <a className="header-call" href={phone} aria-label="Call West Coast Motors on 01294 443333"><Phone size={16}/><span>01294 443333</span></a>
     <a className="saved-heart" href="#/saved" aria-label={'Saved cars ('+saved.length+')'}><Heart size={22} fill={saved.length?'currentColor':'none'}/>{!!saved.length&&<b>{saved.length}</b>}</a>
     <button aria-label="Open menu" className="mobile-open" onClick={()=>setExpanded(true)}><Menu size={25}/></button></div>
     {expanded&&<dialog className="mobile-menu" ref={dialog} onCancel={()=>setExpanded(false)}><div><Brand/><button aria-label="Close menu" onClick={()=>setExpanded(false)}><X/></button></div><nav>{list}<a href="#/saved" onClick={()=>setExpanded(false)}>Saved cars ({saved.length})</a></nav><a href={phone}><Phone size={18}/> 01294 443333</a></dialog>}
@@ -41,11 +43,11 @@ function Header({page,saved,open}){
 function Footer({open}){
   return <footer className="footer wrap">
     <div className="foot-top"><div><Brand/><p>Carsehead, Old Row<br/>Dalry, Ayrshire KA24 4HZ</p><a className="inline" href={map} target="_blank" rel="noreferrer"><MapPin size={17}/>Get directions</a></div>
-      <div><h3>Explore</h3><a href="#/">Showroom</a><a href="#/cars">All cars</a><a href="#/saved">Saved cars</a><a href="#/about">About us</a></div>
+      <div><h3>Explore</h3><a href="#/">Showroom</a><a href="#/cars">Our cars</a><a href="#/saved">Saved cars</a><a href="#/about">About us</a></div>
       <div><h3>Services</h3><a href="#/sell">Sell your car</a><a href="#/finance">Finance</a><button onClick={()=>open('visit')}>Book a visit</button><a href="#/help">Buying guide</a></div>
       <div><h3>Talk to us</h3><a href={phone}>01294 443333</a><a href={email}>westcoastmotors2020@gmail.com</a><a href="#/contact">Opening hours</a><a className="inline" href={instagram} target="_blank" rel="noreferrer"><Instagram size={17}/>@west_coastmotors</a></div>
     </div>
-    <div className="foot-base"><div><b>Private demonstration</b> · Sample availability, illustrative finance and simulated transactions. Use fictional details only. Calls, email, maps and Instagram open real services.</div>
+    <div className="foot-base"><div><b>Private demonstration</b> · Selected stock, illustrative finance and simulated transactions. Use fictional details only. Calls, email, maps and Instagram open real services.</div>
       <div><a href="#/privacy">Privacy &amp; credits</a><a href="#/desk">Dealer desk</a></div></div>
     <p className="small-print">West Coast Motors Ltd · Registered in Scotland SC679033 · Credit broker · FCA reference 949908. The dealership arranges finance through selected lenders. All finance is subject to status and income. No credit is offered through this demo.</p>
   </footer>
@@ -57,12 +59,12 @@ function QuickSearch({cars}){
  const [f,set]=useState({})
  const matches=selectCars(cars,f)
  const byMake=selectCars(cars,{make:f.make})
- return <form onSubmit={e=>{e.preventDefault();goCars(f)}} className="quick wrap">
- <h2>Find a car</h2>
+ return <form onSubmit={e=>{e.preventDefault();if(matches.length)goCars(f);else set({})}} className="quick wrap">
+ <h2>Find your car</h2>
  <Dropdown label="Make" value={f.make} empty="All makes" options={options(cars,'make')} onChange={make=>set({...f,make,model:''})}/>
  <Dropdown label="Model" value={f.model} empty="All models" options={options(byMake,'model')} onChange={model=>set({...f,model})}/>
  <Dropdown label="Max price" value={f.max} empty="Any price" options={[10000,15000,20000,25000,30000,40000,50000,60000,80000].map(n=>[n,money(n)])} onChange={max=>set({...f,max})}/>
- <button className="btn"><Search size={18}/>{matches.length?'Search '+matches.length+(matches.length===1?' car':' cars'):'Edit search'}</button>
+ <button className="btn"><Search size={18}/>{matches.length?'Show '+matches.length+(matches.length===1?' car':' cars'):'No matches · Reset'}</button>
  </form>
 }
 function Home({cars,...shared}){
@@ -117,7 +119,7 @@ function Guide({page,open}){
  <h3>Using this demonstration</h3><p>Use fictional data. Saved cars, vehicle changes and sample enquiries are kept in local storage in this browser. Anyone using this browser profile can view them in the dealer desk. Reset the demo there to remove them. No payment, finance application or message is submitted to the dealership.</p>
  <h3>External services</h3><p>The optional distance check sends a postcode area to <a href="https://postcodes.io/">Postcodes.io</a>. Map, Instagram, telephone and email links open real external services. No advertising or behavioural tracking is built into the demo.</p>
  <p>Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026.</p>
- <h3>Showroom and stock</h3><p>The virtual space is an interpretation of the Dalry industrial site. The films show 3D recreations of the four advertised cars. We built the 206 from dealer photographs and adapted three licensed vehicle models. Bodywork, lettering and cabin details are approximate. Use the listing photos to inspect individual vehicles. Stock and photographs come from <a href="https://www.wcmotors.co.uk/">West Coast Motors</a> and its syndicated listings. Specifications, prices and availability are illustrative.</p>
+ <h3>Showroom and stock</h3><p>The virtual space is an interpretation of the Dalry industrial site. The films show 3D recreations of four advertised cars. The Peugeot film includes a synthesised engine track. We built the 206 from dealer photographs and adapted three licensed vehicle models. Bodywork, lettering and cabin details are approximate. Use the listing photos to inspect individual vehicles. Stock and photographs come from <a href="https://www.wcmotors.co.uk/">West Coast Motors</a> and its syndicated listings. Specifications, prices and availability are illustrative.</p>
  <p><a href={window.__WCM?.credits||"./credits.txt"} target="_blank" rel="noreferrer">Photography and 3D credits</a></p></>:<>{faq.map(([q,a])=><details key={q}><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}<button className="btn" onClick={()=>open('contact')}>Ask a question</button></>}</section>
 }
 function App(){
@@ -128,6 +130,7 @@ function App(){
  const [db,setDB]=useState(()=>loadState()||makeDemo())
  const [memoryOnly,setMemoryOnly]=useState(false)
  const [journey,modal]=useState(null)
+ const [film,showFilm]=useState(null)
  const [revision,refresh]=useState(0)
  const [focus,setFocus]=useState(()=>section==='showroom'?id:'')
  const prev=useRef(''),seen=useRef(path)
@@ -138,7 +141,7 @@ function App(){
    try{localStorage.setItem(key,JSON.stringify(next))}catch{setMemoryOnly(true)}
  }
  useEffect(()=>{
-   const routeChange=()=>{modal(null);if(route().startsWith('showroom/'))setFocus(route().split('/')[1]);prev.current=seen.current;seen.current=route();setPath(route())}
+   const routeChange=()=>{modal(null);showFilm(null);if(route().startsWith('showroom/'))setFocus(route().split('/')[1]);prev.current=seen.current;seen.current=route();setPath(route())}
    const sync=e=>{if(e.key===key){const updated=loadState()||makeDemo();state.current=updated;setDB(updated);refresh(n=>n+1)}}
    window.addEventListener('hashchange',routeChange);window.addEventListener('storage',sync)
    return()=>{window.removeEventListener('hashchange',routeChange);window.removeEventListener('storage',sync)}
@@ -151,7 +154,7 @@ function App(){
  },[path])
  const open=(mode,c=null,initial={})=>modal({mode,car:c,initial})
  const toggle=id=>save(s=>({...s,saved:s.saved.includes(id)?s.saved.filter(x=>x!==id):[...s.saved,id]}))
- const showroom=c=>{setFocus(c.id);window.scrollTo(0,0);go('showroom/'+c.id)}
+ const showroom=c=>showFilm(c)
  function submit(input){
    let lead=null
    save(s=>{
@@ -167,7 +170,7 @@ function App(){
    return lead
  }
  const shared={cars,open,saved:db.saved,toggle,showroom}
- const goBack=()=>{if(/^(cars|saved)(\?|$)/.test(prev.current))history.back();else if(car)showroom(car);else go('cars')}
+ const goBack=()=>{if(/^(cars|saved)(\?|$)/.test(prev.current))history.back();else if(car && featuredIds.includes(car.id)){setFocus(car.id);go('showroom/'+car.id)}else go('cars')}
  if(page==='desk')return <Desk revision={revision} cars={cars} leads={db.leads} onCar={(id,patch)=>save(s=>({...s,edits:{...s.edits,[id]:{...s.edits[id],...patch}}}))} onLead={(id,patch)=>save(s=>({...s,leads:s.leads.map(l=>l.id===id?{...l,...patch}:l)}))} onReset={()=>{save(makeDemo);setFocus('')}} go={go}/>
  const screen=!page?<Home {...shared} focus={focus} onFocus={id=>{setFocus(id);const next='showroom/'+id;history.replaceState(null,'','#/'+next);seen.current=next;setPath(next)}}/>:
  page==='cars'?<Inventory {...shared} filters={filters}/>:page==='saved'?<Saved {...shared}/>:
@@ -175,6 +178,7 @@ function App(){
  page==='contact'?<Contact open={open}/>:['finance','sell','about'].includes(page)?<Service page={page} key={page} open={open}/>:['privacy','help'].includes(page)?<Guide page={page} open={open}/>:<section className="guide wrap"><h1>Page not found</h1><a className="btn" href="#/cars">Browse all cars</a></section>
  return <><a className="skip" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main').focus()}}>Skip to main content</a><Header key={page} page={page} saved={db.saved} open={open}/><main id="main" tabIndex="-1">{screen}</main><Footer open={open}/>
  {memoryOnly&&<div role="alert" className="storage-note">Storage unavailable. Changes last until you reload.</div>}
+ {film&&<Film car={film} close={()=>showFilm(null)}/>}
  {journey&&<Journey {...journey} cars={cars} leads={db.leads} onClose={()=>modal(null)} onSubmit={submit}/>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)

@@ -1,3 +1,6 @@
+import officialListings from './officialListings.json' with { type: 'json' }
+import {peugeotGallery, peugeotGroups} from './peugeotGallery.js'
+
 // Private showroom snapshot. See STOCK-SOURCES.md for the listing and photo references.
 export const stock = [
   {
@@ -123,5 +126,8 @@ export const stock = [
 ].map(car => ({
   ...car,
   status: 'available',
-  images: Array.from({ length: 8 }, (_, i) => {const path=`./cars/${car.id}/${i + 1}.webp`;return globalThis.__WCM?.[path]||path}),
+  listing: officialListings[car.id],
+  photoGroups: car.id === '7921047' ? peugeotGroups : [],
+  images: (car.id === '7921047' ? peugeotGallery : Array.from({length: 8}, (_, i) => `./cars/${car.id}/${i + 1}.webp`))
+    .map(path => globalThis.__WCM?.[path] || path),
 }))
