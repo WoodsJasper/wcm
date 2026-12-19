@@ -1,6 +1,10 @@
 # West Coast Motors
 
-The private dealership site uses the dealer’s own photography. The 19 December 2026 snapshot has 38 listings, 419 vehicle photographs and 80 customer handover photos. The eight further vehicles without matched photographs are available through the [dealer’s stock list](https://www.wcmotors.co.uk/used-cars).
+[View the public site](https://woodsjasper.github.io/wcm/)
+
+GitHub Actions builds and deploys the contents of `dist/` to GitHub Pages on each push to `main`. The workflow uses the Pages URL, including the project path, for navigation, canonical links and the sitemap.
+
+The dealership site uses the dealer’s own photography. The 19 December 2026 snapshot has 38 listings, 419 vehicle photographs and 80 customer handover photos. The eight further vehicles without matched photographs are available through the [dealer’s stock list](https://www.wcmotors.co.uk/used-cars).
 
 ## Launch checks
 

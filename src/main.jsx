@@ -89,8 +89,9 @@ function followInternal(event){
  if(!a||a.target||a.hasAttribute('download'))return
  const href=a.getAttribute('href')
  if(href.startsWith('#/')){event.preventDefault();go(href.slice(2));return}
- if(!href.startsWith('/')||a.origin!==location.origin||a.hash)return
- const name=a.pathname.slice(1).replace(/\/$/,'')
+ const base=hrefFor()
+ if(!href.startsWith(base)||a.origin!==location.origin||a.hash)return
+ const name=a.pathname.slice(base.length).replace(/\/$/,'')
  if(routes.includes(name)){event.preventDefault();go(name+a.search)}
 }
 function canonicalPath(){

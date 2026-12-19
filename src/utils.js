@@ -31,16 +31,18 @@ export const asset = src => globalThis.__WCM?.[src] || src
 const variant = (src,type)=>src.startsWith('./cars/')?asset(src.replace('./cars/','./'+type+'/')):src
 export const cover = src => variant(src,'covers')
 export const thumbnail = src => variant(src,'thumbs')
+const basePath=typeof __WCM_BASE_PATH__==='undefined'?'/':__WCM_BASE_PATH__
 export function route(){
   if(typeof location==='undefined')return ''
   if(location.hash.startsWith('#/'))return location.hash.slice(2)
   if(location.protocol==='file:')return ''
-  return location.pathname.replace(/^\/+|\/+$/g,'').replace(/(^|\/)index\.html$/,'')+location.search
+  const path=location.pathname.startsWith(basePath)?location.pathname.slice(basePath.length):location.pathname
+  return path.replace(/(^|\/)index\.html$/,'').replace(/\/+$/,'')+location.search
 }
 export function hrefFor(path=''){
   if(globalThis.__WCM)return '#/'+path
   const [name,...parts]=path.split('?')
-  return '/'+(name?name+'/':'')+(parts.length?'?'+parts.join('?'):'')
+  return basePath+(name?name+'/':'')+(parts.length?'?'+parts.join('?'):'')
 }
 export function go(path){
   if(route()===path){window.scrollTo(0,0);return}

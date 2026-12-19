@@ -8,10 +8,13 @@ import {renderToString} from 'react-dom/server'
 import {handovers} from './src/handovers.js'
 import {stock,stockChecked} from './src/stock.js'
 
-const template=await readFile('index.html','utf8')
-const origin=process.env.WCM_PUBLIC_ORIGIN?new URL(process.env.WCM_PUBLIC_ORIGIN).origin:null
-if(origin&&!origin.startsWith('https://'))throw Error('Public origin must use https')
+const site=process.env.WCM_PUBLIC_ORIGIN?new URL(process.env.WCM_PUBLIC_ORIGIN):null
+if(site&&(site.protocol!=='https:'||site.search||site.hash||site.username||site.password))throw Error('Expected a public HTTPS site URL')
+// GitHub project sites live below a path such as /wcm/. Use it for both React builds.
+const basePath=(site?.pathname||'/').replace(/\/+$/,'')+'/'
+const publicRoot=site?site.origin+basePath:null
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const template=(await readFile('index.html','utf8')).replace('<base href="/">',()=>'<base href="'+esc(basePath)+'">')
 const pages=new Set(), paths=new Set(), covers=new Set()
 for(const car of stock){
  if(!/^\d+$/.test(car.id)||pages.has(car.id)||!car.images.length||!car.listing?.endsWith('-'+car.id))throw Error('Invalid listing '+car.id)
@@ -55,7 +58,7 @@ async function convert(){
  }
 }
 await Promise.all([convert(),convert()])
-const settings={bundle:true,external:['./assets/*'],minify:true,define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'}
+const settings={bundle:true,external:['./assets/*'],minify:true,define:{'process.env.NODE_ENV':'"production"',__WCM_BASE_PATH__:JSON.stringify(basePath)},logLevel:'warning'}
 await build({...settings,entryPoints:['src/client.jsx'],format:'iife',target:['es2021','safari15'],outfile:'dist/showroom.js',legalComments:'eof'})
 await build({...settings,entryPoints:['src/main.jsx'],format:'esm',packages:'external',loader:{'.css':'empty'},platform:'node',outfile:'work/launch/static.mjs'})
 const {default:App,routes,metadata}=await import('./work/launch/static.mjs')
@@ -67,10 +70,10 @@ for(const path of [...routes,'404']){
  const {title,description,image}=metadata(path)
  const target=path==='404'?'dist/404.html':'dist/'+(path?path+'/':'')+'index.html'
  let tags=['<title>'+esc(title)+'</title>','<meta name="description" content="'+esc(description)+'">','<meta property="og:title" content="'+esc(title)+'">','<meta property="og:description" content="'+esc(description)+'">','<meta property="og:type" content="website">']
- if(!origin||['saved','404'].includes(path))tags.push('<meta name="robots" content="noindex">')
+ if(!publicRoot||['saved','404'].includes(path))tags.push('<meta name="robots" content="noindex">')
  else{
-  const url=origin+'/'+(path?path+'/':'')
-  tags.push('<link rel="canonical" href="'+esc(url)+'">','<meta property="og:url" content="'+esc(url)+'">','<meta property="og:image" content="'+esc(new URL(image,origin).href)+'">')
+  const url=publicRoot+(path?path+'/':'')
+  tags.push('<link rel="canonical" href="'+esc(url)+'">','<meta property="og:url" content="'+esc(url)+'">','<meta property="og:image" content="'+esc(new URL(image,publicRoot).href)+'">')
  }
  if(!path||path==='contact')tags.push('<script type="application/ld+json">'+JSON.stringify(dealer)+'</script>')
  const content=renderToString(createElement(App,{initialRoute:path}))
@@ -79,6 +82,6 @@ for(const path of [...routes,'404']){
  await mkdir(dirname(target),{recursive:true})
  await writeFile(target,html)
 }
-if(origin)await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.filter(p=>p!=='saved').map(p=>'<url><loc>'+esc(origin+'/'+(p?p+'/':''))+'</loc></url>').join('')+'</urlset>')
-await writeFile('dist/robots.txt',origin?'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n')
-console.log('West Coast Motors · '+stock.length+' cars checked '+stockChecked+' · '+(paths.size-handovers.length)+' vehicle photos · '+handovers.length+' handovers · '+routes.length+' routes · '+(origin||'private preview'))
+if(publicRoot)await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.filter(p=>p!=='saved').map(p=>'<url><loc>'+esc(publicRoot+(p?p+'/':''))+'</loc></url>').join('')+'</urlset>')
+await writeFile('dist/robots.txt',publicRoot?'User-agent: *\nAllow: /\nSitemap: '+publicRoot+'sitemap.xml\n':'User-agent: *\nDisallow: /\n')
+console.log('West Coast Motors · '+stock.length+' cars checked '+stockChecked+' · '+(paths.size-handovers.length)+' vehicle photos · '+handovers.length+' handovers · '+routes.length+' routes · '+(publicRoot||'private preview'))
