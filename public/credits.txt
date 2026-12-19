@@ -1,0 +1,92 @@
+WEST COAST MOTORS | PRIVATE DEMO
+
+Vehicles and photography
+
+Dealer listing photos from West Coast Motors Ltd through Click Dealer and its syndicated listings. All photography remains with the respective rights holders. Public use requires dealer verification and media clearance.
+https://www.wcmotors.co.uk/
+
+Showroom
+
+An original interpretation of the Dalry showroom based on the visible interior in the following West Coast Motors posts. The placement of the featured car, lighting and camera route are illustrative.
+https://www.instagram.com/p/DcwC3ogoSWE/
+https://www.instagram.com/p/DdHCdsGoNeL/
+
+The four interactive sequences use projected photographs of each listed vehicle on meshes reconstructed with relative depth. Depth Anything V2 Small was run locally for geometry. No third-party car model or reference video is included.
+https://huggingface.co/onnx-community/depth-anything-v2-small
+
+Editorial images on the service and about pages are from Unsplash under the Unsplash Licence.
+https://unsplash.com/license
+- [coast by @jackwhite2803](https://unsplash.com/photos/a-black-sports-car-parked-on-the-side-of-a-road-NMULoAz4olo)
+- [rain by @redcharlie](https://unsplash.com/photos/grayscale-photo-of-car-on-road-mugDbuNnbd0)
+- [highlands by @jonflobrant](https://unsplash.com/photos/white-car-crossing-body-of-water-lRSChvh1Mhs)
+- [detail by @haberdoedas](https://unsplash.com/photos/a-black-and-white-photo-of-a-range-rover-6PKUZqSjyRw)
+- [cabin by @nampoh](https://unsplash.com/photos/black-and-silver-mercedes-benz-steering-wheel-Q_l5NzA8o4Y)
+
+Fonts
+DM Sans and Instrument Serif under the SIL Open Font License. See assets/DM-Sans-LICENSE.txt and assets/Instrument-Serif-LICENSE.txt.
+
+Listing views used to make the cinematic sequences
+
+Peugeot 206 GTi 180 · 7921047
+08.jpg Front left three-quarter from further back
+https://images.clickdealer.co.uk/vehicles/7921/7921047/1280x960/192937390.jpg
+09.jpg Rear right three-quarter
+https://images.clickdealer.co.uk/vehicles/7921/7921047/1280x960/192937394.jpg
+10.jpg Right front quarter
+https://images.clickdealer.co.uk/vehicles/7921/7921047/1280x960/192937397.jpg
+28.jpg Right side near profile, slight rear angle
+https://images.clickdealer.co.uk/vehicles/7921/7921047/1280x960/192937464.jpg
+13.jpg Front straight on from close in
+https://images.clickdealer.co.uk/vehicles/7921/7921047/1280x960/192937405.jpg
+24.jpg Detail of the left door and 206 rear quarter graphics
+https://images.clickdealer.co.uk/vehicles/7921/7921047/1280x960/192937450.jpg
+33.jpg Interior with OMP bucket seats, helmet and harnesses
+https://images.clickdealer.co.uk/vehicles/7921/7921047/1280x960/192937482.jpg
+
+Land Rover Defender 110 · 8361107
+02.jpg Front left three-quarter
+https://images.clickdealer.co.uk/vehicles/8361/8361107/1280x960/206458967.jpg
+05.jpg Rear right three-quarter
+https://images.clickdealer.co.uk/vehicles/8361/8361107/1280x960/206459021.jpg
+06.jpg Front right three-quarter
+https://images.clickdealer.co.uk/vehicles/8361/8361107/1280x960/206459035.jpg
+10.jpg Right profile
+https://images.clickdealer.co.uk/vehicles/8361/8361107/1280x960/206459116.jpg
+07.jpg Front nearly straight on
+https://images.clickdealer.co.uk/vehicles/8361/8361107/1280x960/206459060.jpg
+27.jpg Detail of the black right front wheel
+https://images.clickdealer.co.uk/vehicles/8361/8361107/1280x960/206459451.jpg
+58.jpg Interior with steering wheel and digital dashboard
+https://images.clickdealer.co.uk/vehicles/8361/8361107/1280x960/206459684.jpg
+
+Volkswagen Golf R · 8430836
+03.jpg Front left three-quarter with more of the doors visible
+https://images.clickdealer.co.uk/vehicles/8430/8430836/1280x960/207846984.jpg
+14.jpg Rear right three-quarter
+https://images.clickdealer.co.uk/vehicles/8430/8430836/1280x960/207847021.jpg
+19.jpg Front right three-quarter
+https://images.clickdealer.co.uk/vehicles/8430/8430836/1280x960/207847040.jpg
+16.jpg Right profile
+https://images.clickdealer.co.uk/vehicles/8430/8430836/1280x960/207847035.jpg
+22.jpg Front straight on
+https://images.clickdealer.co.uk/vehicles/8430/8430836/1280x960/207847872.jpg
+26.jpg Detail of the left front alloy wheel
+https://images.clickdealer.co.uk/vehicles/8430/8430836/1280x960/207847876.jpg
+47.jpg Interior with steering wheel, centre screen and DSG selector
+https://images.clickdealer.co.uk/vehicles/8430/8430836/1280x960/207848074.jpg
+
+Porsche 911 Carrera S · 8439397
+03.jpg Front left, wider side view
+https://images.clickdealer.co.uk/vehicles/8439/8439397/1280x960/208371736.jpg
+09.jpg Rear right, narrow angle
+https://images.clickdealer.co.uk/vehicles/8439/8439397/1280x960/208371768.jpg
+14.jpg Front right three-quarter
+https://images.clickdealer.co.uk/vehicles/8439/8439397/1280x960/208371797.jpg
+12.jpg Right profile
+https://images.clickdealer.co.uk/vehicles/8439/8439397/1280x960/208371791.jpg
+16.jpg Front straight on
+https://images.clickdealer.co.uk/vehicles/8439/8439397/1280x960/208371799.jpg
+21.jpg Detail of the left front wheel and red brake calliper
+https://images.clickdealer.co.uk/vehicles/8439/8439397/1280x960/208371805.jpg
+39.jpg Interior with steering wheel and PDK console
+https://images.clickdealer.co.uk/vehicles/8439/8439397/1280x960/208371877.jpg

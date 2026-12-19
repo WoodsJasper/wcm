@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1760" height="1260" viewBox="0 0 1760 1260" role="img" aria-labelledby="title desc">
+<title id="title">West Coast Motors, Dalry showroom map</title>
+<desc id="desc">Approximate plan of Unit 4 at Carsehead Old Row. Starting by the glazed end at left, the camera moves right between two rows of cars. The upper wall is dark brick with strip lights. The opposite wall has two shutters. The route turns through the open shutter onto tarmac beside gravel parking. A rust-coloured car in the centre is proposed for the demo.</desc>
+<defs>
+  <style>
+    text { font-family: "Helvetica Neue", Arial, sans-serif; fill:#212829 }
+    .brand { font-weight:700; font-size:17px; letter-spacing:2.5px }
+    .title { font: normal 70px Georgia, "Times New Roman",serif;letter-spacing:-2.6px }
+    .minor { font-size:20px; fill:#555f5d }
+    .label { font-weight:600; font-size:21px; letter-spacing:-.2px }
+    .detail { font-size:18px; fill:#596362 }
+    .key { font-size:19px }
+    .small { font-size:16px; font-weight:600; letter-spacing:1.6px }
+    #walk text:not(:last-child), #demo-position text { paint-order:stroke; stroke:#f1f0ea; stroke-width:7; stroke-linejoin:round }
+    .teal { fill:#096e6d }
+    .rust { fill:#af492b }
+    .leader { fill:none; stroke:#616967; stroke-width:1.6; stroke-linejoin:round }
+    .foot { font-size:18px; fill:#46514e }
+    .white { fill:#fffefa }
+  </style>
+  <pattern id="brick" x="0" y="0" width="32" height="16" patternUnits="userSpaceOnUse">
+    <rect width="32" height="16" fill="#262d2d"/>
+    <path d="M0 0H32 M0 8H32 M8 0V8 M24 8V16" stroke="#69706c" stroke-width="1"/>
+  </pattern>
+  <pattern id="gravel" width="32" height="26" patternUnits="userSpaceOnUse">
+    <rect width="32" height="26" fill="#eeece4"/>
+    <path d="M3 6l3 2m5 7h2m16-8l-2 2M3 20l2-1m15 4h3" stroke="#cdccc2" stroke-width="2"/>
+    <path d="M19 6l-2 1m11 9h3m-17 6h-1" stroke="#fffefa" stroke-width="2.5"/>
+  </pattern>
+  <pattern id="shutter" width="9" height="16" patternUnits="userSpaceOnUse">
+    <rect width="9" height="16" fill="#5d6564"/><path d="M0 0V16" stroke="#c6cbc6" stroke-width="2"/>
+  </pattern>
+  <pattern id="floor" width="149" height="146" patternUnits="userSpaceOnUse" x="245" y="322">
+    <rect width="149" height="146" fill="#f1f0ea"/><path d="M0 146V0H149" fill="none" stroke="#d9d9d1" stroke-width="1.6"/>
+  </pattern>
+  <g id="car" stroke="#485252" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M-60-33h22v10h-22z M35-33h21v10H35z M-60 23h22v10h-22z M35 23h21v10H35z" fill="#414949"/>
+    <path d="M-70-22Q-64-31-42-31L44-30Q67-29 71-18Q76 0 71 18Q67 29 44 30L-42 31Q-64 31-70 22Q-75 0-70-22Z"/>
+    <path d="M-44-23Q-5-30 28-23L42-15Q46 0 42 15L28 23Q-5 30-44 23Q-50 0-44-23Z" fill="#657272"/>
+    <path d="M-35-20L-28-23H16L25-19Q29 0 25 19L16 23H-28L-35 20Q-39 0-35-20Z" stroke-width="1.1"/>
+    <path d="M-62-19L-51-22M-62 19l11 3M45-20l18 4M45 20l18-4M-30-24v5m24-5v3M-30 24v-5m24 5v-3" fill="none" stroke-width="1.2"/>
+    <path d="M65-20l4 8m-4 32 4-8" stroke="#f7f6ed" stroke-width="3"/>
+    <path d="M-67-19v8m0 30v-8" stroke="#9d503e" stroke-width="2.7"/>
+    <path d="M26-28l-3-6q4-2 8 3v3M26 28l-3 6q4 2 8-3v-3"/>
+  </g>
+  <g id="bulb">
+    <circle r="12" fill="#fadfa4" opacity=".72"/><circle r="6.5" fill="#fff7dc" stroke="#b38a43" stroke-width="2"/>
+    <circle r="2" fill="#b38a43"/>
+  </g>
+  <g id="beam">
+    <path d="M0 323V760" stroke="#6d7774" stroke-width="3" stroke-dasharray="11 7" opacity=".62"/>
+    <path d="M-10 303h20v31h-20zM-10 742h20v28h-20z" fill="#303938"/>
+    <path d="M-7 308H7M-7 328H7M0 308v20M-7 747H7M-7 764H7M0 747v17" stroke="#eef0e9" stroke-width="2"/>
+  </g>
+  <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L11 6 1 11 3.5 6Z" fill="#096e6d"/></marker>
+  <clipPath id="apron"><rect x="224" y="760" width="1312" height="318" rx="4"/></clipPath>
+</defs>
+<rect width="1760" height="1260" fill="#fdfcf9"/>
+<g id="heading">
+  <text class="brand" x="74" y="63">WEST COAST MOTORS</text>
+  <text class="title" x="69" y="143">Dalry showroom</text>
+  <text class="label" text-anchor="end" x="1686" y="93">Unit 4 · Carsehead Old Row</text>
+  <text class="minor" text-anchor="end" x="1686" y="132">Approximate floor plan · Not to scale</text>
+  <path d="M74 178H1686" stroke="#c4c9c2" stroke-width="1.5"/>
+</g>
+<g id="outdoor-area" clip-path="url(#apron)">
+  <rect x="224" y="760" width="1312" height="143" fill="#d5dad7"/>
+  <rect x="224" y="899" width="1312" height="180" fill="url(#gravel)"/>
+  <path d="M224 898H1536" stroke="#a0a8a3" stroke-width="3"/>
+  <use xlink:href="#car" transform="translate(422 990) rotate(-90) scale(0.92)" fill="#a4aeaf"/>
+<use xlink:href="#car" transform="translate(522 990) rotate(-90) scale(0.92)" fill="#edece6"/>
+<use xlink:href="#car" transform="translate(622 990) rotate(-90) scale(0.92)" fill="#7e8b92"/>
+<use xlink:href="#car" transform="translate(722 990) rotate(-90) scale(0.92)" fill="#596772"/>
+<use xlink:href="#car" transform="translate(822 990) rotate(-90) scale(0.92)" fill="#e4e8e5"/>
+<use xlink:href="#car" transform="translate(922 990) rotate(-90) scale(0.92)" fill="#969eaa"/>
+<use xlink:href="#car" transform="translate(1022 990) rotate(-90) scale(0.92)" fill="#e7e7df"/>
+<use xlink:href="#car" transform="translate(1122 990) rotate(-90) scale(0.92)" fill="#64767a"/>
+<use xlink:href="#car" transform="translate(1222 990) rotate(-90) scale(0.92)" fill="#bfc5c0"/>
+<use xlink:href="#car" transform="translate(1322 990) rotate(-90) scale(0.92)" fill="#e6e5e2"/>
+<use xlink:href="#car" transform="translate(1422 990) rotate(-90) scale(0.92)" fill="#728288"/>
+</g>
+<g id="building">
+  <rect x="244" y="318" width="1272" height="440" fill="url(#floor)"/>
+  <path d="M236 304V431M236 536V760H636 M780 760H1256 M1394 760H1524V481M1524 415V304" stroke="#323a3a" stroke-width="19" fill="none"/>
+  <rect x="226" y="302" width="1308" height="23" fill="url(#brick)"/>
+  <path d="M236 430V537M1524 413V483" stroke="#c4e2e7" stroke-width="15"/>
+  <path d="M230 430V537M242 430V537M1518 413V483M1530 413V483 M226 465h20m-20 36h20" stroke="#537b86" stroke-width="2.5"/>
+  <rect x="637" y="751" width="142" height="18" fill="url(#shutter)" stroke="#343c3c" stroke-width="2"/>
+  <path d="M1256 760H1394" stroke="#828b87" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M1256 745v28M1394 745v28" stroke="#323a3a" stroke-width="8"/>
+  <path d="M246 617H357V750H246" fill="#e5e6df" stroke="#7f8984" stroke-width="2.6" stroke-dasharray="7 6"/>
+  <rect x="280" y="613" width="52" height="8" rx="2" fill="#485656"/>
+  <use xlink:href="#beam" x="378"/>
+<use xlink:href="#beam" x="584"/>
+<use xlink:href="#beam" x="790"/>
+<use xlink:href="#beam" x="996"/>
+<use xlink:href="#beam" x="1202"/>
+<use xlink:href="#beam" x="1408"/>
+  <path d="M400 331h162" stroke="#d3a056" stroke-width="7" stroke-linecap="round"/><path d="M400 331h162" stroke="#ffe3a1" stroke-width="3" stroke-linecap="round"/>
+<path d="M606 331h162" stroke="#d3a056" stroke-width="7" stroke-linecap="round"/><path d="M606 331h162" stroke="#ffe3a1" stroke-width="3" stroke-linecap="round"/>
+<path d="M812 331h162" stroke="#d3a056" stroke-width="7" stroke-linecap="round"/><path d="M812 331h162" stroke="#ffe3a1" stroke-width="3" stroke-linecap="round"/>
+<path d="M1018 331h162" stroke="#d3a056" stroke-width="7" stroke-linecap="round"/><path d="M1018 331h162" stroke="#ffe3a1" stroke-width="3" stroke-linecap="round"/>
+<path d="M1224 331h162" stroke="#d3a056" stroke-width="7" stroke-linecap="round"/><path d="M1224 331h162" stroke="#ffe3a1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M274 742h65 M398 742H569M805 742H977 M1014 742H1182" stroke="#dcaf63" stroke-width="5" stroke-linecap="round"/>
+  <use xlink:href="#bulb" x="481" y="350"/><use xlink:href="#bulb" x="481" y="724"/>
+<use xlink:href="#bulb" x="687" y="350"/><use xlink:href="#bulb" x="687" y="724"/>
+<use xlink:href="#bulb" x="893" y="350"/><use xlink:href="#bulb" x="893" y="724"/>
+<use xlink:href="#bulb" x="1099" y="350"/><use xlink:href="#bulb" x="1099" y="724"/>
+<use xlink:href="#bulb" x="1305" y="350"/><use xlink:href="#bulb" x="1305" y="724"/>
+</g>
+<g id="indoor-stock">
+  <use xlink:href="#car" transform="translate(391 414) rotate(132) scale(0.94)" fill="#fffefb"/><use xlink:href="#car" transform="translate(585 414) rotate(132) scale(0.94)" fill="#fffefb"/><use xlink:href="#car" transform="translate(778 414) rotate(132) scale(0.94)" fill="#556060"/><use xlink:href="#car" transform="translate(977 414) rotate(132) scale(0.94)" fill="#d0d4d3"/><use xlink:href="#car" transform="translate(1173 414) rotate(132) scale(0.94)" fill="#758da3"/><use xlink:href="#car" transform="translate(1398 414) rotate(132) scale(0.94)" fill="#f8f8f3"/>
+  <use xlink:href="#car" transform="translate(439 657) rotate(-132) scale(0.94)" fill="#fffefb"/><use xlink:href="#car" transform="translate(649 657) rotate(-132) scale(0.94)" fill="#c6ccca"/><use xlink:href="#car" transform="translate(855 657) rotate(-132) scale(0.94)" fill="#fffefb"/><use xlink:href="#car" transform="translate(1060 657) rotate(-132) scale(0.94)" fill="#fffefb"/><use xlink:href="#car" transform="translate(1446 657) rotate(-116) scale(0.94)" fill="#c2cc80"/>
+</g>
+<g id="walk">
+  <path d="M350 505H1279Q1348 505 1348 580V882" fill="none" stroke="#fdfcf9" stroke-width="11" opacity=".9"/>
+  <path d="M350 505H1279Q1348 505 1348 580V882" fill="none" stroke="#096e6d" stroke-width="5" stroke-linecap="round" stroke-dasharray="13 11" marker-end="url(#arrow)"/>
+  <path d="M622 495l25 10-25 10 4-10Z M1089 495l25 10-25 10 4-10Z M1338 624l10 25 10-25-10 4Z" fill="#096e6d"/>
+  <circle cx="348" cy="505" r="9" fill="#fdfcf9" stroke="#096e6d" stroke-width="5"/>
+  <text x="326" y="551" class="small teal">START · 0:01</text>
+  <text x="1155" y="548" class="small teal">TURN · 0:38</text>
+  <text x="1370" y="879" class="small teal">OUT · 0:47</text>
+</g>
+<g id="demo-position" transform="translate(0 -5)">
+  <rect x="795" y="524" width="170" height="68" rx="31" fill="#f7e6dc" stroke="#af492b" stroke-width="2" stroke-dasharray="6 5"/>
+  <use xlink:href="#car" transform="translate(880 558) rotate(180) scale(0.84)" fill="#cc7453"/>
+  <text x="772" y="565" class="small rust" text-anchor="end">PROPOSED DISPLAY</text>
+</g>
+<g id="labels">
+  <text class="label" x="231" y="226">Dark brick wall</text>
+  <text class="detail" x="231" y="254">Warm strip lighting</text>
+  <path class="leader" d="M297 267V287H327V302"/>
+  <text class="label" x="584" y="226">Steel roof beams</text>
+  <text class="detail" x="584" y="254">Shown overhead</text>
+  <path class="leader" d="M611 267V284H584V303"/>
+  <text class="label" x="926" y="226">Pendant lamps</text>
+  <text class="detail" x="926" y="254">Indicative spacing</text>
+  <path class="leader" d="M1045 267V282H1099V338"/>
+  <text class="label" x="1244" y="226">Angled stock rows</text>
+  <text class="detail" x="1244" y="254">Cars face the aisle</text>
+  <path class="leader" d="M1428 267V280H1463V364L1441 382"/>
+  <text x="66" y="467" class="label">Glazed</text>
+  <text x="66" y="494" class="label">entrance</text>
+  <path class="leader" d="M164 485H226"/>
+  <text x="66" y="648" class="label">Partition</text>
+  <text x="66" y="674" class="detail">Inferred</text>
+  <text x="66" y="696" class="detail">footprint</text>
+  <path class="leader" d="M167 642H206V662H284"/>
+  <text x="1582" y="431" class="label">Rear</text>
+  <text x="1582" y="458" class="label">opening</text>
+  <path class="leader" d="M1534 447H1569"/>
+  <text x="296" y="816" class="label">Panelled wall</text>
+  <text x="296" y="842" class="detail">Dark lower wall</text>
+  <path class="leader" d="M425 795V772"/>
+  <text x="708" y="816" text-anchor="middle" class="label">Closed shutter</text>
+  <path class="leader" d="M708 795V769"/>
+  <text x="975" y="851" text-anchor="middle" class="small" fill="#4c5654">TARMAC APRON</text>
+  <text x="1315" y="816" text-anchor="end" class="label">Raised shutter</text>
+  <path class="leader" d="M1297 795V768"/>
+  <text x="251" y="967" class="label">Gravel</text>
+  <text x="251" y="993" class="label">forecourt</text>
+  <text x="251" y="1030" class="detail">0:50–1:11</text>
+</g>
+<g id="key">
+  <path d="M74 1127H1686" stroke="#c4c9c2" stroke-width="1.5"/>
+  <path d="M75 1171h53" stroke="#096e6d" stroke-dasharray="8 6" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="148" y="1178" class="key">Camera direction</text>
+  <rect x="393" y="1160" width="43" height="22" rx="5" fill="#cc7453"/>
+  <text x="450" y="1178" class="key">Demo car</text>
+  <path d="M643 1171h50" stroke="#697773" stroke-width="3" stroke-dasharray="9 5"/>
+  <text x="707" y="1178" class="key">Overhead or inferred detail</text>
+  <text x="1686" y="1178" class="key" text-anchor="end">The filmed aisle was clear.</text>
+  <text class="foot" x="74" y="1220">Reconstructed from West Coast Motors’ walk-through and handover photograph, with the Unit 4 location plan. Spacing and car positions are approximate.</text>
+</g>
+</svg>
