@@ -1,7 +1,6 @@
 import React, {useState} from 'react'
 import {ChevronDown, Instagram, Mail, MessageCircle, Navigation, Phone, Plus, Search} from 'lucide-react'
 import {asset, carName, email, goCars, hrefFor, instagram, map, mi, money, options, phone, selectCars} from './utils.js'
-import './visit.css'
 import Customers from './Customers.jsx'
 import {CarCard} from './Inventory.jsx'
 
@@ -70,7 +69,9 @@ export function Home({cars,saved,toggle}){
   <section className="promos">{[['./assets/porsche-exterior.webp','Sell or part exchange','Get a valuation','sell'],['./assets/porsche-interior.webp','Car finance','Explore finance','finance']].map(([img,h,label,path])=>
    <a href={hrefFor(path)} key={path}><img src={asset(img)} loading="lazy" alt=""/><div><h2>{h}</h2><span className="underline">{label}</span></div></a>)}</section>
   <Customers preview/>
-  <Visit home/>
+  <section className="welcome wrap"><div><h2>Visit us in Dalry</h2><p>Carsehead Old Row, Dalry, KA24 4HZ<br/>Tuesday – Friday 09:00 – 17:00<br/>Saturday 09:30 – 15:30<br/>Monday by appointment, Sunday closed.</p>
+   <div className="actions"><a className="btn" href={hrefFor('contact')}>Opening hours &amp; directions</a><a className="underline" href={phone}>01294 443333</a></div></div>
+   <img src={asset('./assets/dalry-forecourt.webp')} alt="Three Ford Focus RS cars outside the West Coast Motors showroom" loading="lazy"/></section>
  </>
 }
 const team=[
@@ -96,44 +97,21 @@ export function About(){
   <Customers preview/>
  </>
 }
-const openingHours=[['Monday','By appointment'],['Tuesday – Friday','09:00 – 17:00'],['Saturday','09:30 – 15:30'],['Sunday','Closed']]
-function Visit({home=false}){
- const Title=home?'h2':'h1'
- const Subtitle=home?'h3':'h2'
- return <section className="uk-visit wrap">
-  <div className="uk-layout">
-   <div className="uk-location">
-    <Title>Visit us in Dalry</Title>
-    <address>{address}</address>
-    <div className="actions">
-     <External className="btn" href={map}><Navigation size={17} aria-hidden="true"/>Get directions</External>
-     <a className="inline" href={phone}><Phone size={17} aria-hidden="true"/>01294 443333</a>
-    </div>
-   </div>
-   <External className="uk-map" href={map} aria-label="Get directions to West Coast Motors in Dalry">
-    <img width="710" height="750" loading={home?'lazy':'eager'} src={asset('./assets/west-coast-uk.svg')} alt="UK map showing our showroom in Dalry, North Ayrshire, with a heart at Inveraray and pink peaks marking the mountains."/>
-   </External>
-   <div className="uk-details">
-    <Subtitle>Opening hours</Subtitle>
-    <dl>{openingHours.map(([day,time])=><div key={day}><dt>{day}</dt><dd>{time}</dd></div>)}</dl>
-    {home?<a className="underline" href={hrefFor('contact')}>Contact the team</a>:
-     <div className="uk-links">
-      <a href={email}><Mail size={18} aria-hidden="true"/>westcoastmotors2020@gmail.com</a>
-      <External href="https://wa.me/447418609703"><MessageCircle size={18} aria-hidden="true"/>WhatsApp</External>
-      <External href={instagram}><Instagram size={18} aria-hidden="true"/>@west_coastmotors</External>
-     </div>}
-   </div>
-  </div>
- </section>
-}
 export function Contact(){
- return <>
-  <Visit/>
-  <a className="uk-forecourt" href={hrefFor('about')}>
-   <img className="visit-photo" loading="lazy" src={asset('./assets/dalry-forecourt.webp')} alt="The West Coast Motors building and forecourt in Dalry"/>
-   <span className="underline">Meet the team</span>
-  </a>
- </>
+ return <section className="visit wrap"><h1>Contact &amp; directions</h1>
+  <div className="contact-grid">
+   <div><h2>Talk to the team</h2>
+    <p>Call ahead to arrange a test drive.</p>
+    <a className="inline" href={phone}><Phone/>01294 443333</a>
+    <a href={email} className="inline"><Mail/>westcoastmotors2020@gmail.com</a>
+    <External className="inline" href="https://wa.me/447418609703"><MessageCircle/>WhatsApp</External>
+    <External className="inline" href={instagram}><Instagram/>@west_coastmotors</External>
+   </div>
+   <div><h2>Opening hours</h2><dl>{[['Monday','By appointment'],['Tuesday – Friday','09:00 – 17:00'],['Saturday','09:30 – 15:30'],['Sunday','Closed']].map(([day,time])=><div key={day}><dt>{day}</dt><dd>{time}</dd></div>)}</dl></div>
+   <div><h2>West Coast Motors</h2><p>{address}</p><External className="btn" href={map}><Navigation size={17}/>Get directions</External></div>
+  </div>
+  <img className="visit-photo" src={asset('./assets/dalry-forecourt.webp')} alt="The signed West Coast Motors building and forecourt in Dalry"/>
+ </section>
 }
 const faq=[
  ['Can I view or test drive a car?',<>Call <a href={phone}>01294 443333</a> with the model or registration to check the car is here and agree a time. <a href={hrefFor('contact')}>See our opening hours and directions.</a></>],
