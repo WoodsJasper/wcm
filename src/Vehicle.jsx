@@ -4,6 +4,7 @@ import {ArrowLeft, ArrowUpRight, Clapperboard, Check, ChevronLeft, ChevronRight,
 import {money, monthly, carName, mi, go} from './utils.js'
 import {CarCard} from './Inventory.jsx'
 import './vehicle.css'
+import {DealerToolbar,DealerSummary,MobileReservation} from './DealerSummary.jsx'
 
 function Viewer({name, close, children}) {
   const dialog = useRef(null)
@@ -25,6 +26,7 @@ function Viewer({name, close, children}) {
 
 function PhotoStrip({car, index, setIndex, active}) {
   const rail = useRef(null)
+  const groups = car.photoGroups.length ? car.photoGroups : [{label:'Dealer photos', start:0, count:car.images.length}]
   useLayoutEffect(() => {
     const node = rail.current
     if (!active) return
@@ -42,15 +44,15 @@ function PhotoStrip({car, index, setIndex, active}) {
     return () => observer.disconnect()
   }, [index, active])
   return <div className="wv-strip">
-    {car.photoGroups?.length > 0 && <div className="wv-groups" role="group" aria-label="Photo categories">
-      {car.photoGroups.map(({label, start, count}) =>
+    <div className="wv-groups" role="group" aria-label="Photo categories">
+      {groups.map(({label, start, count}) =>
         <button key={label} onClick={() => setIndex(start)} aria-pressed={index >= start && index < start + count}>
           {label}<span aria-hidden="true">{count}</span>
         </button>)}
-    </div>}
-    <div className="wv-thumbs" ref={rail}>
+    </div>
+    <div className="wv-thumbs" ref={rail} role="group" aria-label="Original dealer photos">
       {car.images.map((src,i) => <button key={src} aria-label={'Show photo ' + (i+1)}
-        aria-current={i === index ? 'true' : undefined} tabIndex={i === index ? 0 : -1} onClick={() => setIndex(i)}>
+        aria-current={i === index ? 'true' : undefined} tabIndex={i === Math.max(0,index) ? 0 : -1} onClick={() => setIndex(i)}>
         <img src={src} alt="" loading={i<10||Math.abs(i-index)<6?"eager":"lazy"} decoding="async" draggable={false}/>
       </button>)}
     </div>
@@ -63,14 +65,16 @@ function Gallery({car}) {
   const start = useRef(null)
   const name = carName(car)
   const count = car.images.length
-  const change = step => setIndex(i => (i + count + step) % count)
+  const change = step => setIndex(i => (i + step + count) % count)
   function onKeys(e) {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
     e.preventDefault()
     const dir = e.key === 'ArrowLeft' ? -1 : 1
-    change(dir)
     const rail = e.target.closest('.wv-thumbs')
-    if (rail) rail.children[(index + count + dir) % count].focus({preventScroll:true})
+    if (!rail) return change(dir)
+    const next = (Array.from(rail.children).indexOf(e.target.closest('button')) + count + dir) % count
+    setIndex(next)
+    rail.children[next].focus({preventScroll:true})
   }
   function endSwipe(e) {
     const first = start.current
@@ -81,14 +85,14 @@ function Gallery({car}) {
     if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) change(dx > 0 ? -1 : 1)
   }
   function photos(expanded) {
-    const image = <img src={car.images[index]} alt={name + ', photo ' + (index+1)} fetchPriority="high" draggable={false}/>
+    const image = <img src={car.images[index]} alt={name + ', dealer photo ' + (index+1)} fetchPriority="high" draggable={false}/>
     return <>
       <div className="wv-stage" onTouchStart={e => { start.current = e.touches.length === 1 ? e.touches[0] : null }}
         onTouchEnd={endSwipe} onTouchCancel={() => {start.current = null}}>
         {expanded ? image : <button aria-label="Open full-screen gallery" className="wv-open" onClick={() => setFull(true)}>
           {image}<span><Maximize2 size={17}/></span>
         </button>}
-        <span className="wv-count" aria-live="polite">{index+1} / {count}</span>
+        <span className="wv-count" aria-live="polite">{(index+1)+' / '+count}</span>
         {count > 1 && <>
           <button className="wv-prev" aria-label="Previous photo" onClick={() => change(-1)}><ChevronLeft size={21}/></button>
           <button className="wv-next" aria-label="Next photo" onClick={() => change(1)}><ChevronRight size={21}/></button>
@@ -148,6 +152,7 @@ function Details({car}) {
       <h2>About this car</h2>
       <p>{car.description}</p>
       <ul>{car.features.map(feature => <li key={feature}><Check size={17} strokeWidth={1.6}/>{feature}</li>)}</ul>
+      {car.film?.transcript && <details className="wc-transcript"><summary>Film transcript</summary><p>{car.film.transcript}</p></details>}
     </div>
     <div>
       <h2>Specification</h2>
@@ -156,7 +161,7 @@ function Details({car}) {
   </section>
 }
 
-export default function Vehicle({car,cars,saved,toggle,open,showroom,goBack}) {
+export default function Vehicle({car,cars,saved,toggle,open,showroom,goBack,replay}) {
   const selected = saved.includes(car.id)
   const available = car.status === 'available'
   const reserve = available && car.price >= 250
@@ -164,28 +169,28 @@ export default function Vehicle({car,cars,saved,toggle,open,showroom,goBack}) {
   const related = cars.filter(c => c.id !== car.id && c.status === 'available')
     .sort((a,b) => Number(b.body === car.body) - Number(a.body === car.body) ||
       Math.abs(a.price-car.price) - Math.abs(b.price-car.price)).slice(0,3)
-  return <article className="wv-page wrap">
-    <div className="wv-toolbar">
+  return <article className={'wv-page wrap'+(car.film?' wc-listing':'')}>
+    {car.film?<DealerToolbar goBack={goBack} replay={replay} saved={selected} toggle={()=>toggle(car.id)}/>:<div className="wv-toolbar">
       <button onClick={goBack}><ArrowLeft size={18}/> Back</button>
       {canView && <button className="wv-mobile-view" aria-label="Watch showroom film" onClick={() => showroom(car)}><Clapperboard size={17}/> Showroom film</button>}
       <button onClick={() => toggle(car.id)} aria-pressed={selected} aria-label={selected ? 'Remove from saved cars' : 'Save car'}>
         <Heart size={18} strokeWidth={1.7} fill={selected ? 'currentColor' : 'none'}/>{selected ? 'Saved' : 'Save'}
       </button>
-    </div>
+    </div>}
     <div className="wv-main">
       <div className="wv-hero">
         <Gallery car={car} key={car.id}/>
-        <Summary car={car} open={open}/>
-        {(available || canView) && <div className="wv-extras">
+        {car.film?<DealerSummary car={car}/>:<Summary car={car} open={open}/>}
+        {!car.film && (available || canView) && <div className="wv-extras">
           {canView && <button className="wv-desktop-view" onClick={() => showroom(car)}><Clapperboard size={19}/> Watch showroom film</button>}
           {available && <button onClick={() => open('enquire',car,{subject:'Personalised video'})}><Video size={19}/> Request a video</button>}
         </div>}
       </div>
       <Details car={car}/>
-      <div className="wv-mobile">
+      {car.film?<MobileReservation car={car}/>:<div className="wv-mobile">
         <div><strong>{money(car.price)}</strong><span>{reserve ? 'Demo reservation' : car.status}</span></div>
         <button className="btn" onClick={() => open(reserve ? 'reserve' : 'enquire',car)}>{reserve ? 'Reserve for £250' : 'Enquire'}</button>
-      </div>
+      </div>}
     </div>
     {related.length > 0 && <section className="wv-related">
       <div><h2>You may also like</h2><button className="wv-link" onClick={() => go('cars')}>View all cars</button></div>

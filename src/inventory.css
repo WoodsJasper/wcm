@@ -54,9 +54,9 @@
 .wi-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(32px,3.5vw,60px) clamp(17px,1.8vw,32px); }
 .wi-card { position: relative; min-width: 0; display: flex; flex-direction: column; }
 .wi-card > a { display: flex; flex: 1; flex-direction: column; }
-.wi-photo { background: #efefee; position: relative; aspect-ratio: 1.5; overflow: hidden; border-radius: 5px; }
+.wi-photo { background: #efefee; position: relative; aspect-ratio: 4/3; overflow: hidden; border-radius: 5px; }
 .wi-photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-.wi-state, .wi-card .wi-view {
+.wi-art, .wi-card .wi-view {
   position: absolute;
   display: flex;
   align-items: center;
@@ -69,9 +69,11 @@
   font-weight: 550;
   border-radius: 3px;
   padding: 7px 12px;
-  text-transform: capitalize;
 }
-.wi-card .wi-view { top: 0; left: 13px; margin-top: calc(66.6667% - 47px); text-transform: none; gap: 6px; min-height: 34px; }
+.wi-art { padding: 5px 9px; background: #101114c9; }
+.wi-art .wi-state { margin-left: 8px; border-left: 1px solid #ffffff70; padding-left: 8px; text-transform: capitalize; }
+.wi-compare-art { display: block; font-size: .75rem; font-weight: 450; margin-top: 3px; }
+.wi-card .wi-view { top: 0; left: 13px; margin-top: calc(75% - 47px); text-transform: none; gap: 6px; min-height: 34px; }
 .wi-card .wi-view:hover { background: var(--ink); }
 .wi-card .wi-save, .wi-rail .wi-save {
   position: absolute;
@@ -152,7 +154,7 @@
 .wi-rail tr > th:first-child { position: sticky; left: 0; width: var(--wi-label); z-index: 1; padding-left: 0; font-size: 14px; color: var(--muted); }
 .wi-rail thead th { position: sticky; top: 0; z-index: 2; padding-top: 0; font-size: 19px; letter-spacing: -.025em; }
 .wi-rail thead tr > th:first-child { z-index: 3; vertical-align: bottom; }
-.wi-rail thead img { display: block; width: 100%; height: auto; aspect-ratio: 1.7; max-height: 31vh; object-fit: cover; border-radius: 4px; margin-bottom: 12px; }
+.wi-rail thead img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; max-height: 31vh; object-fit: contain; background: #101114; border-radius: 4px; margin-bottom: 12px; }
 .wi-rail .wi-save { height: 35px; width: 35px; top: 9px; right: 23px; }
 .wi-rail tbody :is(a,button) { display: inline-flex; margin-right: 17px; min-height: 31px; align-items: center; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1030px) {

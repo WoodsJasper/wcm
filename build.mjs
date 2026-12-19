@@ -4,6 +4,9 @@ import {stock} from './src/stock.js'
 import {featuredIds,models} from './src/modelInfo.js'
 import {access} from 'node:fs/promises'
 for(const car of stock) for(const img of car.images) await access('public/'+img)
+for(const car of stock.filter(c=>c.film)){
+ for(const path of [car.film.src,car.film.poster,car.film.opening])await access('public/'+path)
+}
 for(const id of featuredIds){
  if(!stock.some(car=>car.id===id))throw Error('Missing featured vehicle '+id)
  for(const variant of id==='7921047'?['']:['','-phone'])for(const ext of ['.mp4',id==='7921047'?'.webp':'.jpg'])await access('public/films/'+id+variant+ext)

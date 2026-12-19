@@ -6,7 +6,7 @@ A private demonstration of West Coast Motors in Dalry, Ayrshire. The 15 selected
 
 1. Open the hosted site or double-click **West Coast Motors.html** in the supplied Deliverables folder. A full desktop browser works best for the single-file copy. On a phone, use the hosted version.
 2. The showroom opens on the **Peugeot 206 GTi 180 WRC replica**. Choose **Watch film** for the 20-second night shoot. Use the player controls for sound or seeking. Press Escape to return. Switch cars with the selector, a swipe or the arrow keys.
-3. Choose **View car** to inspect the dealer photographs. The Peugeot’s 48 images have shortcuts to **Exterior** (1), **Interior** (13) and **Details** (30). The other 14 cars have eight photographs each. **View dealer listing** opens the original advert. The dealer’s [full stock](https://www.wcmotors.co.uk/used-cars) can change independently.
+3. Under **Our cars**, select **Porsche 911 Carrera 4 GTS**. The full-screen narrated film leads into 83 original dealer photographs. The first viewing is uninterrupted. **Replay film** reveals playback controls. **Reserve for £250** and **Request a call back** open the dealer's live pages for this car. The other reservation forms are local simulations.
 4. Choose **Our cars**, set a budget, save two cars and compare them. Open the Golf R and change the deposit or term to see the monthly illustration update.
 5. Simulate the £250 reservation using the sample details. Copy the reference, then open **Dealer desk** from the footer in the same browser. Open the reservation and release it. Return to the car to check its availability.
 6. In the desk, try changing a price or moving an enquiry through the pipeline. Reset the demo when finished.
@@ -14,6 +14,8 @@ A private demonstration of West Coast Motors in Dalry, Ayrshire. The 15 selected
 Direct routes include `#/showroom/7921047` for the Peugeot, `#/cars` for the catalogue, `#/car/8430836` for the Golf R and `#/desk` for the dealer view.
 
 ## The vehicles and building
+
+The GTS route is `#/car/8071690`. Its 1080p web film is encoded from the new native master for AF67 ZVL, preserving the AAC mix. The dealer gallery is organised in `src/gtsGallery.js`. Use the GTS privately until audio rights are cleared. All catalogue covers use dealer photographs.
 
 The [Dalry floor plan](Dalry%20showroom%20map.svg) and [walk-through notes](Dalry%20showroom%20map.md) distinguish observed details from estimates. The animated set places one stationary car in the centre of the empty building. The masonry, steel posts, roof pitch, shutters, white strips and entrance take their cues from the dealer’s two Instagram posts. The room size, hidden details, reception furniture, lighting and camera positions are estimates. The logo is the West Coast Motors profile artwork.
 
@@ -76,6 +78,6 @@ Keep the model READMEs and `public/credits.txt` with the assets. The original an
 
 The optional distance check sends a postcode district to [Postcodes.io](https://postcodes.io/) and estimates straight-line distance. Telephone, email, directions, Instagram and dealer links open external services. These actions require connectivity. The showroom, catalogue, forms and desk can work offline in the standalone file.
 
-Enquiries, appointments, valuation requests, illustrative finance, reservations, saved cars and dealer edits stay in this browser. The desk has no authentication. Hosted and standalone copies have separate browser storage. No transaction, credit search, lender submission, message, live booking or dealer inventory sync takes place.
+The GTS reservation and callback links open the dealer’s live pages. In the demo itself, enquiries, appointments, valuation requests, illustrative finance, reservations, saved cars and dealer edits stay in this browser. The desk has no authentication. Hosted and standalone copies have separate browser storage. No transaction, credit search, lender submission, message, live booking or dealer inventory sync takes place.
 
 Before any customer launch, confirm the dealer's stock and media rights, terms and finance disclosures. Add access controls, a shared server-side database with exclusive reservations, data retention controls, payment and messaging providers, approved finance and [Autotrader Connect](https://www.autotrader.co.uk/partners/retailer/platform/autotrader-connect) access, monitoring and recovery procedures. The private demo should never collect customer data.

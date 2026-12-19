@@ -1,4 +1,5 @@
 import officialListings from './officialListings.json' with { type: 'json' }
+import {gtsImages,gtsGroups} from './gtsGallery.js'
 import {peugeotGallery, peugeotGroups} from './peugeotGallery.js'
 
 // Private showroom snapshot. See STOCK-SOURCES.md for the listing and photo references.
@@ -108,7 +109,12 @@ export const stock = [
     features: ["Meridian audio", "Reversing camera", "Panoramic roof", "Powered tailgate", "Heated rear seats", "Chilled storage compartment"],
   },
   {
-    id: "8071690", make: "Porsche", model: "911 Carrera 4 GTS", trim: "991 · 3.0 Twin Turbo PDK",
+    id: "8071690",
+    film: {src:'./films/8071690.mp4',opening:'./films/8071690-opening.jpg',poster:'./films/8071690.jpg',seconds:596/24,transcript:'Porsche put the engine behind the rear axle of the nine eleven. In the Carrera 4 GTS, two turbochargers bring that three-litre flat-six to 444 brake horsepower. To put it all on the road, Porsche gave the front wheels a share of the work.'},
+    registration: 'AF67 ZVL',
+    reserveUrl: 'https://www.wcmotors.co.uk/engage-deep-link.php?subdomain=west-coast-motors-ltd&vehicle_id=8071690',
+    callbackUrl: 'https://www.wcmotors.co.uk/email.php?enquiry=8071690',
+    make: "Porsche", model: "911 Carrera 4 GTS", trim: "991 · 3.0 Twin Turbo PDK",
     year: 2017, price: 69950, miles: 39000, fuel: "Petrol", gearbox: "Automatic",
     body: "Coupé", colour: "White", engine: "3.0L", power: 444, drive: "Four-wheel drive",
     doors: 2, seats: 4,
@@ -127,7 +133,7 @@ export const stock = [
   ...car,
   status: 'available',
   listing: officialListings[car.id],
-  photoGroups: car.id === '7921047' ? peugeotGroups : [],
-  images: (car.id === '7921047' ? peugeotGallery : Array.from({length: 8}, (_, i) => `./cars/${car.id}/${i + 1}.webp`))
+  photoGroups: car.id==='8071690' ? gtsGroups : car.id === '7921047' ? peugeotGroups : [],
+  images: (car.id==='8071690' ? gtsImages.map(path=>'./'+path) : car.id === '7921047' ? peugeotGallery : Array.from({length: 8}, (_, i) => `./cars/${car.id}/${i + 1}.webp`))
     .map(path => globalThis.__WCM?.[path] || path),
 }))

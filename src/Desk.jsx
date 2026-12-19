@@ -69,6 +69,12 @@ function StockEditor({car, lead, save, go}) {
   const [price, setPrice] = useState(String(car.price))
   const [status, setStatus] = useState(car.status)
   const [description, setDescription] = useState(car.description || '')
+  if(car.reserveUrl) return <div className="wd-intro">
+    <img className="wd-photo" src={car.images[0]} alt={model(car)}/>
+    <h3>{model(car)}</h3><p>{money(car.price)} · {car.registration}</p>
+    <p>This listing links to the dealer’s reservation service. Demo edits are disabled for this car.</p>
+    <button type="button" onClick={()=>go('car/'+car.id)}>View listing</button>
+  </div>
   return <form onSubmit={event => { event.preventDefault(); save({price:Number(price), status, description}) }}>
     <img className="wd-photo" src={car.images[0]} alt={model(car)}/>
     <div className="wd-intro">
@@ -114,6 +120,7 @@ function readStock(csv, cars) {
     if(!/^\d+$/.test(price) || Number(price) < 1 || Number(price) > maxPrice) error('Enter a whole price between £1 and £9,999,999 without commas or currency symbols.')
     if(!availability.includes(status)) error('Use available, reserved or sold.')
     seen.add(id)
+    if(car.reserveUrl && (car.price !== Number(price) || car.status !== status)) error('This listing links to the dealer and cannot be edited here.')
     if(car.price !== Number(price) || car.status !== status) changes.push({car, patch:{price:Number(price), status}})
   })
   return changes

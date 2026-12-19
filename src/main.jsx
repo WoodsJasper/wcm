@@ -1,4 +1,6 @@
 import React,{useState,useEffect,useLayoutEffect,useRef} from 'react'
+import {flushSync} from 'react-dom'
+import ListingFilm from './ListingFilm.jsx'
 import{createRoot}from'react-dom/client'
 import {Heart,Phone,MapPin,Instagram,Menu,X,ChevronDown,Search,SlidersHorizontal,Grid2X2,Clock3,Mail,MapPinned,Navigation,MessageCircle,CircleHelp,Check,Plus} from 'lucide-react'
 import './site.css'
@@ -47,7 +49,7 @@ function Footer({open}){
       <div><h3>Services</h3><a href="#/sell">Sell your car</a><a href="#/finance">Finance</a><button onClick={()=>open('visit')}>Book a visit</button><a href="#/help">Buying guide</a></div>
       <div><h3>Talk to us</h3><a href={phone}>01294 443333</a><a href={email}>westcoastmotors2020@gmail.com</a><a href="#/contact">Opening hours</a><a className="inline" href={instagram} target="_blank" rel="noreferrer"><Instagram size={17}/>@west_coastmotors</a></div>
     </div>
-    <div className="foot-base"><div><b>Private demonstration</b> · Selected stock, illustrative finance and simulated transactions. Use fictional details only. Calls, email, maps and Instagram open real services.</div>
+    <div className="foot-base"><div><b>Private demonstration</b> · Selected stock, illustrative finance and simulated transactions. Use fictional details only. Calls, maps, email and Instagram open real services. The Carrera 4 GTS links to the dealer for reservations and call backs.</div>
       <div><a href="#/privacy">Privacy &amp; credits</a><a href="#/desk">Dealer desk</a></div></div>
     <p className="small-print">West Coast Motors Ltd · Registered in Scotland SC679033 · Credit broker · FCA reference 949908. The dealership arranges finance through selected lenders. All finance is subject to status and income. No credit is offered through this demo.</p>
   </footer>
@@ -113,13 +115,13 @@ function Contact({open}){
  <button className="btn" onClick={()=>open('contact')}>Send an enquiry</button></div><div><h3>Opening hours</h3><dl>{[['Monday','By appointment'],['Tuesday – Friday','09:00 – 17:00'],['Saturday','09:30 – 15:30'],['Sunday','Closed']].map(([day,time])=><div key={day}><dt>{day}</dt><dd>{time}</dd></div>)}</dl><button className="btn" onClick={()=>open('visit')}>Book a visit</button></div>
  <div><h3>How far away are we?</h3><form onSubmit={check}><label htmlFor="area">Postcode area</label><div><input id="area" placeholder="e.g. G1" value={outcode} onChange={e=>setOutcode(e.target.value)} maxLength="4" required/><button className="btn" disabled={msg==='Checking…'}>Check</button></div><p role="status">{msg}</p><small>Only the first part of your postcode goes to Postcodes.io when you check.</small></form><a className="inline underline" href={map} target="_blank" rel="noreferrer"><Navigation/>Get driving directions</a></div></div></section>
 }
-const faq=[['How can I see more of a car?','Open the car and choose a personal video request. You can specify details such as seat wear, wheel condition, a cold start or boot space.'],['Can I arrange a test drive?','Choose Book a test drive on a car and select a time. A request in this demonstration stays in this browser. For an actual appointment, call the dealership.'],['What does a reservation do?','The demonstration places a £250 simulated hold on a vehicle in this browser. There is no payment. The dealer desk can release the hold. Confirm real reservation and refund terms directly with the dealer.'],['Can I part exchange my car?','Choose a car and open part exchange. A sample value is deducted from the price to show the balance. A real valuation requires an inspection.'],['Can I arrange delivery?','Collection in Dalry and a delivery enquiry are both available in the reservation demonstration. Ask the team about real availability and charges before arranging your journey.'],['What about warranty and service history?','Cover and service records vary by vehicle. Contact the team about the specific car and ask for the written terms before buying.']]
+const faq=[['How can I see more of a car?','Open the car and choose a personal video request. You can specify details such as seat wear, wheel condition, a cold start or boot space.'],['Can I arrange a test drive?','Choose Book a test drive on a car and select a time. A request in this demonstration stays in this browser. For an actual appointment, call the dealership.'],['What does a reservation do?','For the Carrera 4 GTS, the £250 reservation opens the dealer’s own website. Check availability and terms there before paying. All other reservations are browser-only simulations with no payment.'],['Can I part exchange my car?','Choose a car and open part exchange. A sample value is deducted from the price to show the balance. A real valuation requires an inspection.'],['Can I arrange delivery?','Collection in Dalry and a delivery enquiry are both available in the reservation demonstration. Ask the team about real availability and charges before arranging your journey.'],['What about warranty and service history?','Cover and service records vary by vehicle. Contact the team about the specific car and ask for the written terms before buying.']]
 function Guide({page,open}){
  return <section className="guide wrap"><h1>{page==='privacy'?'Privacy & credits':'Buying guide'}</h1>{page==='privacy'?<>
- <h3>Using this demonstration</h3><p>Use fictional data. Saved cars, vehicle changes and sample enquiries are kept in local storage in this browser. Anyone using this browser profile can view them in the dealer desk. Reset the demo there to remove them. No payment, finance application or message is submitted to the dealership.</p>
+ <h3>Using this demonstration</h3><p>Use fictional data. Saved cars, vehicle changes and sample enquiries are kept in local storage in this browser. Anyone using this browser profile can view them in the dealer desk. Reset the demo there to remove them. This demo submits no payments, applications or messages. The GTS links open the dealer’s own reservation and call back pages, where real transactions are possible.</p>
  <h3>External services</h3><p>The optional distance check sends a postcode area to <a href="https://postcodes.io/">Postcodes.io</a>. Map, Instagram, telephone and email links open real external services. No advertising or behavioural tracking is built into the demo.</p>
  <p>Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026.</p>
- <h3>Showroom and stock</h3><p>The virtual space is an interpretation of the Dalry industrial site. The films show 3D recreations of four advertised cars. The Peugeot film includes a synthesised engine track. We built the 206 from dealer photographs and adapted three licensed vehicle models. Bodywork, lettering and cabin details are approximate. Use the listing photos to inspect individual vehicles. Stock and photographs come from <a href="https://www.wcmotors.co.uk/">West Coast Motors</a> and its syndicated listings. Specifications, prices and availability are illustrative.</p>
+ <h3>Showroom and stock</h3><p>Showroom films are CGI interpretations. Check the original dealer photographs for condition. The Carrera 4 GTS reservation and call back links take you to the dealership’s website.</p><p>The virtual space is an interpretation of the Dalry industrial site. The films show 3D recreations of five advertised cars. The Peugeot film includes a synthesised engine track. We built the 206 from dealer photographs and adapted four licensed vehicle models. Bodywork, lettering and cabin details are approximate. Use the listing photos to inspect individual vehicles. Stock and photographs come from <a href="https://www.wcmotors.co.uk/">West Coast Motors</a> and its syndicated listings. Specifications, prices and availability are illustrative.</p>
  <p><a href={window.__WCM?.credits||"./credits.txt"} target="_blank" rel="noreferrer">Photography and 3D credits</a></p></>:<>{faq.map(([q,a])=><details key={q}><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}<button className="btn" onClick={()=>open('contact')}>Ask a question</button></>}</section>
 }
 function App(){
@@ -134,6 +136,7 @@ function App(){
  const [revision,refresh]=useState(0)
  const [focus,setFocus]=useState(()=>section==='showroom'?id:'')
  const prev=useRef(''),seen=useRef(path)
+ const player=useRef(null),pendingCard=useRef(null)
  const state=useRef(db)
  const save=change=>{
    const next=change(loadState()||state.current)
@@ -141,12 +144,12 @@ function App(){
    try{localStorage.setItem(key,JSON.stringify(next))}catch{setMemoryOnly(true)}
  }
  useEffect(()=>{
-   const routeChange=()=>{modal(null);showFilm(null);if(route().startsWith('showroom/'))setFocus(route().split('/')[1]);prev.current=seen.current;seen.current=route();setPath(route())}
+   const routeChange=()=>{pendingCard.current=null;modal(null);showFilm(null);if(route().startsWith('showroom/'))setFocus(route().split('/')[1]);prev.current=seen.current;seen.current=route();setPath(route())}
    const sync=e=>{if(e.key===key){const updated=loadState()||makeDemo();state.current=updated;setDB(updated);refresh(n=>n+1)}}
    window.addEventListener('hashchange',routeChange);window.addEventListener('storage',sync)
    return()=>{window.removeEventListener('hashchange',routeChange);window.removeEventListener('storage',sync)}
  },[])
- const cars=stock.map(c=>({...c,...db.edits[c.id]})),car=cars.find(c=>c.id===id)
+ const cars=stock.map(c=>c.reserveUrl?c:({...c,...db.edits[c.id]})),car=cars.find(c=>c.id===id)
  useLayoutEffect(()=>{
    const name=(page==='car'||section==='showroom')&&car?carName(car):links.find(l=>l[0]===page)?.[1]||({desk:'Dealer desk',saved:'Saved cars',help:'Buying guide',privacy:'Privacy & credits'})[page]||'Showroom'
    document.title=name+' | West Coast Motors'
@@ -169,14 +172,24 @@ function App(){
    })
    return lead
  }
+ // Preserve the original user gesture for audible playback and fullscreen.
+ function followListing(e){
+   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+   const link=e.target.closest('a[href^="#/car/"]')
+   if(!link || link.target || !cars.some(c=>c.film && link.hash==='#/car/'+c.id))return
+   e.preventDefault()
+   history.pushState(null,'',link.hash)
+   prev.current=seen.current;seen.current=route();pendingCard.current=route()
+   flushSync(()=>{modal(null);showFilm(null);setPath(route())})
+ }
  const shared={cars,open,saved:db.saved,toggle,showroom}
- const goBack=()=>{if(/^(cars|saved)(\?|$)/.test(prev.current))history.back();else if(car && featuredIds.includes(car.id)){setFocus(car.id);go('showroom/'+car.id)}else go('cars')}
+ const goBack=()=>{if(/^(cars|saved)(\?|$)/.test(prev.current)||(car?.film&&prev.current.startsWith('car/')))history.back();else if(car && featuredIds.includes(car.id)){setFocus(car.id);go('showroom/'+car.id)}else go('cars')}
  if(page==='desk')return <Desk revision={revision} cars={cars} leads={db.leads} onCar={(id,patch)=>save(s=>({...s,edits:{...s.edits,[id]:{...s.edits[id],...patch}}}))} onLead={(id,patch)=>save(s=>({...s,leads:s.leads.map(l=>l.id===id?{...l,...patch}:l)}))} onReset={()=>{save(makeDemo);setFocus('')}} go={go}/>
  const screen=!page?<Home {...shared} focus={focus} onFocus={id=>{setFocus(id);const next='showroom/'+id;history.replaceState(null,'','#/'+next);seen.current=next;setPath(next)}}/>:
  page==='cars'?<Inventory {...shared} filters={filters}/>:page==='saved'?<Saved {...shared}/>:
- page==='car'&&car?<Vehicle key={id} {...shared} car={car} goBack={goBack}/>:
+ page==='car'&&car?<Vehicle key={id} {...shared} car={car} goBack={goBack} replay={()=>player.current?.()}/>:
  page==='contact'?<Contact open={open}/>:['finance','sell','about'].includes(page)?<Service page={page} key={page} open={open}/>:['privacy','help'].includes(page)?<Guide page={page} open={open}/>:<section className="guide wrap"><h1>Page not found</h1><a className="btn" href="#/cars">Browse all cars</a></section>
- return <><a className="skip" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main').focus()}}>Skip to main content</a><Header key={page} page={page} saved={db.saved} open={open}/><main id="main" tabIndex="-1">{screen}</main><Footer open={open}/>
+ return <>{page==='car'&&car?.film&&<ListingFilm key={id} car={car} player={player} goBack={goBack} fromCard={pendingCard.current===path}/>}<a className="skip" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main').focus()}}>Skip to main content</a><Header key={page} page={page} saved={db.saved} open={open}/><main id="main" tabIndex="-1" onClick={followListing}>{screen}</main><Footer open={open}/>
  {memoryOnly&&<div role="alert" className="storage-note">Storage unavailable. Changes last until you reload.</div>}
  {film&&<Film car={film} close={()=>showFilm(null)}/>}
  {journey&&<Journey {...journey} cars={cars} leads={db.leads} onClose={()=>modal(null)} onSubmit={submit}/>}</>

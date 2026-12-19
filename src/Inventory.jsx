@@ -1,6 +1,6 @@
 import {models} from './modelInfo.js'
 import React, {useLayoutEffect, useRef, useState} from 'react'
-import {Clapperboard, ChevronDown, ChevronLeft, ChevronRight, Heart, Search, SlidersHorizontal, X} from 'lucide-react'
+import {Clapperboard, Play, ChevronDown, ChevronLeft, ChevronRight, Heart, Search, SlidersHorizontal, X} from 'lucide-react'
 import {carName, go, goCars, mi, money, monthly, options, selectCars} from './utils.js'
 import './inventory.css'
 
@@ -30,10 +30,10 @@ export function CarCard({car, saved, toggle, showroom, payment}) {
   const name = carName(car)
   const monthlyFirst = payment === 'monthly'
   return <article className="wi-card">
-    <a href={'#/car/'+car.id} aria-label={'View '+name}>
+    <a href={'#/car/'+car.id} aria-label={'View '+name} aria-description={car.film?"Opens a narrated film followed by original dealer photos.":"View original dealer photos."}>
       <div className="wi-photo">
-        <img src={car.images[0]} alt={car.colour+' '+name} loading="lazy" width="1280" height="960"/>
-        {car.status !== 'available' && <span className="wi-state">{car.status}</span>}
+        <img src={car.images[0]} alt={car.colour+' '+name+', original dealer photo'} loading="lazy" width="1280" height="960"/>
+        {(car.film||car.status!=='available')&&<span className="wi-art">{car.film&&<><Play size={12} fill="currentColor" style={{marginRight:6}}/>Film · {Math.round(car.film.seconds)} sec</>}{car.status!=='available'&&<span className="wi-state">{car.status}</span>}</span>}
       </div>
       <h2>{name}</h2>
       <p className="wi-trim">{car.trim}</p>
@@ -208,7 +208,7 @@ function Compare({cars,saved,toggle,open}) {
     <div className="wi-rail" ref={rail} onScroll={update} tabIndex={0} role="region" aria-label="Car comparison">
       <table style={{'--cars':cars.length}}>
         <thead><tr><th scope="col">Compare</th>{cars.map(car=><th scope="col" key={car.id}>
-          <a href={'#/car/'+car.id}><img src={car.images[0]} alt=""/>{carName(car)}</a>
+          <a href={'#/car/'+car.id}><img src={car.images[0]} alt="Dealer photograph"/>{carName(car)}</a>
           <Save {...{car,saved,toggle}}/>
         </th>)}</tr></thead>
         <tbody>{rows.map(([label,format])=><tr key={label}><th scope="row">{label}</th>
