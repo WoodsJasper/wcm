@@ -1,0 +1,31 @@
+.wf {padding-block:clamp(36px,5vw,90px)}
+.wf-tools,.wf-apply {display:grid;gap:6vw;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);align-items:center}
+.wf-tools>img {width:100%;aspect-ratio:4/3;object-fit:cover}
+.wf h1 {font-weight:500;font-size:clamp(2.75rem,5vw,6.6rem);line-height:1.05;letter-spacing:-.055em}
+.wf h2 {font-size:clamp(1.7rem,2.4vw,3rem);font-weight:500;letter-spacing:-.045em}
+.wf p {color:#555860;line-height:1.55;max-width:52ch;margin:14px 0 23px}
+.wf-method {display:flex;border-bottom:1px solid var(--line);gap:clamp(15px,2vw,34px);margin:clamp(14px,2vw,36px) 0 26px}
+.wf-method button {color:#595c62;font-weight:500;padding-block:14px;border-bottom:3px solid transparent;font-size:clamp(.9rem,1.16vw,1.25rem)}
+.wf-method button[aria-pressed=true] {color:var(--ink);border-color:var(--pink);font-weight:650}
+.wf-range {display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:500;gap:8px}
+.wf-range output {font-size:clamp(1.9rem,2.4vw,3.4rem);letter-spacing:-.05em}
+.wf-range input {margin:0;width:100%;accent-color:var(--ink);grid-column:1/-1;cursor:pointer;min-height:38px}
+.wf-select {position:relative;display:block;font-weight:550}
+.wf-select select {display:block;width:100%;margin-top:10px;appearance:none;border:1px solid #a8a8ab;padding:13px 38px 13px 13px;border-radius:4px;background:white;font-weight:450;text-overflow:ellipsis}
+.wf-select svg {position:absolute;right:12px;bottom:17px;pointer-events:none}
+.wf-apply {border-top:1px solid var(--line);margin-top:clamp(32px,5vw,80px);padding-top:clamp(26px,4vw,68px)}
+.wf-apply p {margin:9px 0 0}
+.wf-apply>div:last-child {display:flex;align-items:center;flex-wrap:wrap;gap:16px 30px}
+.wf-apply .inline {font-weight:550;min-height:44px}
+@media(max-width:940px) {
+ .wf-tools,.wf-apply {gap:4vw;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ .wf .actions {gap:16px}.wf .btn {padding-inline:15px}
+}
+@media(max-width:700px) {
+ .wf-tools,.wf-apply {grid-template-columns:minmax(0,1fr);gap:24px}
+ .wf-tools>img {aspect-ratio:1.65}
+ .wf-method {margin-bottom:16px}
+ .wf .btn {width:100%}
+ .wf .actions {display:flex;justify-content:center}
+ .wf-apply>div:last-child {justify-content:center}
+}

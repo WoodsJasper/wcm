@@ -1,8 +1,21 @@
 import officialListings from './officialListings.json' with { type: 'json' }
 import {gtsImages,gtsGroups} from './gtsGallery.js'
 import {peugeotGallery, peugeotGroups} from './peugeotGallery.js'
+import {extraCars} from './stockExtra.js'
 
-// Private showroom snapshot. See STOCK-SOURCES.md for the listing and photo references.
+// Dealer catalogue snapshot. Do not infer commerce links for new cars without checking the advert.
+export const stockChecked = '2026-12-19'
+export const checkedDate = new Date(stockChecked+'T12:00:00Z').toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'Europe/London'})
+// Both links were checked on the advertised cars. POA cars only offer an enquiry.
+const callbackIds = new Set([
+  '8071690', '7963569', '8301132', '8439397', '8419272', '8335242', '8361107',
+  '8286522', '8218506', '8260989', '8433712', '8111441', '8356891', '8040175',
+  '8436204', '8278986', '8430836', '8370360', '7535538', '8378902', '7921047',
+  '8455851', '8286646', '8249099', '8436196', '8212788', '8408735', '8335102',
+  '8370382', '8077025', '8355190', '8389299', '8272368', '8356902', '7919621',
+  '8374688', '8362578', '8286287',
+])
+const reserveIds = new Set([...callbackIds].filter(id => id !== '8455851'))
 export const stock = [
   {
     id: "8439397", make: "Porsche", model: "911 Carrera S", trim: "991 · 3.8 PDK",
@@ -110,10 +123,7 @@ export const stock = [
   },
   {
     id: "8071690",
-    film: {src:'./films/8071690.mp4',opening:'./films/8071690-opening.jpg',poster:'./films/8071690.jpg',seconds:596/24,transcript:'Porsche put the engine behind the rear axle of the nine eleven. In the Carrera 4 GTS, two turbochargers bring that three-litre flat-six to 444 brake horsepower. To put it all on the road, Porsche gave the front wheels a share of the work.'},
     registration: 'AF67 ZVL',
-    reserveUrl: 'https://www.wcmotors.co.uk/engage-deep-link.php?subdomain=west-coast-motors-ltd&vehicle_id=8071690',
-    callbackUrl: 'https://www.wcmotors.co.uk/email.php?enquiry=8071690',
     make: "Porsche", model: "911 Carrera 4 GTS", trim: "991 · 3.0 Twin Turbo PDK",
     year: 2017, price: 69950, miles: 39000, fuel: "Petrol", gearbox: "Automatic",
     body: "Coupé", colour: "White", engine: "3.0L", power: 444, drive: "Four-wheel drive",
@@ -128,11 +138,14 @@ export const stock = [
     doors: 3, seats: 2,
     description: "This 206 GTi 180 wears the number 22 Peugeot Sport and Esso rally livery, with Panizzi lettering on the rear side windows. The WRC replica build pairs widened arches, a vented bonnet and a roof scoop with two OMP bucket seats and a roll cage.",
     features: ["Limited-slip differential", "Coilover suspension", "H&R anti-roll bar", "Uprated brakes", "Carbon fibre door panels", "OMP steering wheel"],
-  }
-].map(car => ({
+  },
+  ...extraCars,
+].filter(car => car.status!=='sold').map(car => ({
   ...car,
-  status: 'available',
+  status: car.status || 'available',
   listing: officialListings[car.id],
+  callbackUrl: callbackIds.has(car.id) ? 'https://www.wcmotors.co.uk/email.php?enquiry=' + car.id : undefined,
+  reserveUrl: (!car.status || car.status==='available') && reserveIds.has(car.id) && car.price > 0 ? 'https://www.wcmotors.co.uk/engage-deep-link.php?subdomain=west-coast-motors-ltd&vehicle_id=' + car.id : undefined,
   photoGroups: car.id==='8071690' ? gtsGroups : car.id === '7921047' ? peugeotGroups : [],
   images: (car.id==='8071690' ? gtsImages.map(path=>'./'+path) : car.id === '7921047' ? peugeotGallery : Array.from({length: 8}, (_, i) => `./cars/${car.id}/${i + 1}.webp`))
     .map(path => globalThis.__WCM?.[path] || path),

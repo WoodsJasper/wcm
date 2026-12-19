@@ -1,8 +1,8 @@
 # West Coast Motors stock and photography
 
-This private design preview uses a December 2026 snapshot of 15 vehicles advertised by [West Coast Motors Ltd](https://www.wcmotors.co.uk/). It has no connection to the dealer’s stock system. The demo starts with every vehicle marked available. Prices, mileage, equipment and availability need dealer approval before public use.
+The private December 2026 preview has 38 photographed vehicles. [Current advert references](src/officialListings.json) map the stock IDs to the dealer’s individual listings. The additional 23 cars and specifications are in [stockExtra.js](src/stockExtra.js). Refresh this snapshot from the [current inventory](https://www.wcmotors.co.uk/used-cars) before launch.
 
-## What was checked
+## Original 15 galleries
 
 The dealer pages and syndicated listings supplied the specifications, prices and equipment. The Jaguar XKR uses the [Local Car Sales dealer listing](https://www.localcarsales.co.uk/dealer/6750-west-coast-motors-ltd-west-kilbride) and AskCar. The descriptions are original summaries. The drive and seating details also draw on AskCar’s vehicle data. Exterior or interior details such as wheel colour and upholstery are visible in the galleries. The photographs remain the property of their respective rights holders. Confirm permission for reuse before publishing or distributing them.
 

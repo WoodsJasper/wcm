@@ -8,7 +8,8 @@ const port=Number(process.env.PORT||4317)
 createServer(async(req,res)=>{
   try{
     const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname)
-    const file=resolve(dist,'.'+(pathname==='/'?'/index.html':pathname))
+    let file=resolve(dist,'.'+pathname)
+    if(file===dist || file.startsWith(dist+sep)&&!extname(file))file=resolve(file,'index.html')
     if(!file.startsWith(dist+sep))throw Error()
     const info=await stat(file)
     if(!info.isFile())throw Error()
@@ -26,5 +27,5 @@ createServer(async(req,res)=>{
     const stream=createReadStream(file,{start,end})
     res.on('close',()=>stream.destroy())
     stream.on('error',()=>res.destroy()).pipe(res)
-  }catch{res.writeHead(404);res.end('File unavailable')}
+  }catch{res.writeHead(404,{'Content-Type':'text/html;charset=utf-8'});const page=createReadStream(resolve(dist,'404.html'));page.on('error',()=>res.end('Page not found')).pipe(res)}
 }).listen(port,'127.0.0.1',()=>console.log('Local http://127.0.0.1:'+port+'/'))

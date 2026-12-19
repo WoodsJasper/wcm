@@ -1,0 +1,18 @@
+.wr-strip {padding-block:clamp(46px,5vw,92px);background:#f5f5f3}
+.wr-quotes {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.6vw,72px)}
+.wr-quotes figure {display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-block:28px 8px;border-top:1px solid #c4c6c7}
+.wr-quotes blockquote {font-weight:450;font-size:clamp(22px,2.15vw,40px);letter-spacing:-.035em;line-height:1.28;margin:0;text-wrap:pretty}
+.wr-quotes figcaption {font-size:.925rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.wr-quotes strong {font-size:1rem;font-weight:620;color:var(--ink)}
+.wr-quotes a:hover {text-decoration:underline;text-underline-offset:3px}
+.wr-quotes figcaption span {flex-basis:100%}
+.wr-page>.actions {margin-top:clamp(42px,5vw,88px)}
+.wr-strip .section-top {flex-wrap:wrap}
+.wr-page h1 {font-size:clamp(40px,5.6vw,108px)}
+@media(max-width:760px){
+ .wr-quotes {grid-template-columns:1fr;gap:18px}
+ .wr-quotes figure {gap:16px;padding-top:20px}
+ .wr-quotes figcaption {font-size:.875rem}
+ .wr-page>.actions,.wr-strip .actions {gap:16px 20px}
+ .wr-page h1 {margin-bottom:30px}
+}

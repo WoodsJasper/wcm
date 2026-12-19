@@ -1,21 +1,49 @@
 # West Coast Motors
 
-A private demonstration of West Coast Motors in Dalry, Ayrshire. The 15 selected cars are a snapshot. On 19 December 2026 their advertised years, mileages and prices matched the dealer’s listings. Confirm availability and terms with the dealer. Use fictitious details in the demo.
+The private dealership site uses the dealer’s own photography. The 19 December 2026 snapshot has 38 listings, 419 vehicle photographs and 80 customer handover photos. The eight further vehicles without matched photographs are available through the [dealer’s stock list](https://www.wcmotors.co.uk/used-cars).
 
-## A two-minute tour
+## Launch checks
 
-1. Open the hosted site or double-click **West Coast Motors.html** in the supplied Deliverables folder. A full desktop browser works best for the single-file copy. On a phone, use the hosted version.
-2. The showroom opens on the **Peugeot 206 GTi 180 WRC replica**. Choose **Watch film** for the 20-second night shoot. Use the player controls for sound or seeking. Press Escape to return. Switch cars with the selector, a swipe or the arrow keys.
-3. Under **Our cars**, select **Porsche 911 Carrera 4 GTS**. The full-screen narrated film leads into 83 original dealer photographs. The first viewing is uninterrupted. **Replay film** reveals playback controls. **Reserve for £250** and **Request a call back** open the dealer's live pages for this car. The other reservation forms are local simulations.
-4. Choose **Our cars**, set a budget, save two cars and compare them. Open the Golf R and change the deposit or term to see the monthly illustration update.
-5. Simulate the £250 reservation using the sample details. Copy the reference, then open **Dealer desk** from the footer in the same browser. Open the reservation and release it. Return to the car to check its availability.
-6. In the desk, try changing a price or moving an enquiry through the pipeline. Reset the demo when finished.
+- Refresh prices, availability, deposit terms and galleries against the dealer system. Stock is a snapshot. Update `src/stock.js`, `src/stockExtra.js`, `src/officialListings.json` and the verified callback and reservation IDs together. Mark sold vehicles with `status: 'sold'` and remove expired images when appropriate. Rebuild and test after each change.
+- Confirm that the dealership has permission to publish the photos and review excerpts on the new site, particularly identifiable customers and number plates. [Image sources](PHOTOGRAPHY.md) list the origins. Check the figure for the [sold gallery](https://www.wcmotors.co.uk/gallery.php) when updating.
+- Keep the existing dealer service URLs accessible. Moving the new pages onto www.wcmotors.co.uk without routing the legacy journeys would break the links. Check the provider journeys from the final hostname before changing DNS.
+- Check current disclosures, privacy details and the final payment and credit journeys with the dealership. Tests exercise local form validation and destinations only. They do not send leads, registrations, credit searches or payments.
+- The default build emits noindex and disables crawling. For an approved release, set `WCM_PUBLIC_ORIGIN` to the final HTTPS origin during the build. The build generates canonical links, social metadata and a sitemap. Only serve the contents of `dist/`.
 
-Direct routes include `#/showroom/7921047` for the Peugeot, `#/cars` for the catalogue, `#/car/8430836` for the Golf R and `#/desk` for the dealer view.
+## Buyer journeys
 
-## The vehicles and building
+| Page | Service |
+| --- | --- |
+| `/cars/`, `/saved/` | Search, sort, filter and compare. Only saved vehicle IDs persist in the browser. |
+| `/car/8071690/` and other listings | Gallery, availability, email and dealer callback. 37 priced listings include the verified reservation link. The price-on-application car has an availability enquiry. |
+| `/sell/` | Registration lookup through the dealer’s Quick Sale Scotland service using Auto Trader Valuations. A manual route is available. |
+| `/part-exchange/` | The dealership’s vehicle-enquiry.co.uk form accepts the selected stock ID. |
+| `/finance/` | Monthly budget search and links to the dealer’s on-vehicle finance sections. Credit application details go to the existing Codeweavers service. |
+| `/customers/`, `/reviews/`, `/about/` | Handover gallery, review excerpts, staff portraits and links to current dealer services. |
 
-The GTS route is `#/car/8071690`. Its 1080p web film is encoded from the new native master for AF67 ZVL, preserving the AAC mix. The dealer gallery is organised in `src/gtsGallery.js`. Use the GTS privately until audio rights are cleared. All catalogue covers use dealer photographs.
+## Local checks
+
+Use Node 22 or later with pnpm. Google Chrome is needed for the browser tests.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+pnpm start
+```
+
+Open [the local site](http://127.0.0.1:4317/). The optional single-file review copy embeds the photos. Live provider links require internet access.
+
+```sh
+node offline.mjs "West Coast Motors.html"
+WCM_OFFLINE="West Coast Motors.html" node test.mjs
+```
+
+## Archived showroom production
+
+The notes below describe the earlier film version. The current dealership build excludes the film player, campaign imagery, studio renders and simulated transactions.
+
+The original GTS route was `#/car/8071690`. Its 1080p web film is encoded from the new native master for AF67 ZVL, preserving the AAC mix. The dealer gallery is organised in `src/gtsGallery.js`. Use the GTS privately until audio rights are cleared. All catalogue covers use dealer photographs.
 
 The [Dalry floor plan](Dalry%20showroom%20map.svg) and [walk-through notes](Dalry%20showroom%20map.md) distinguish observed details from estimates. The animated set places one stationary car in the centre of the empty building. The masonry, steel posts, roof pitch, shutters, white strips and entrance take their cues from the dealer’s two Instagram posts. The room size, hidden details, reception furniture, lighting and camera positions are estimates. The logo is the West Coast Motors profile artwork.
 
@@ -28,27 +56,9 @@ Use the listing images to inspect equipment, condition and fine detail. The film
 
 The Peugeot uses one silent 12-second widescreen camera loop on desktop and mobile. **Watch film** opens a separate 1080p H.264 edit with ten shots at 24 fps and optional synthesised engine audio. The Porsche, Golf and Defender retain their 28-second silent orbits at 30 fps, with separate landscape and portrait versions. Posters support reduced motion and autoplay restrictions. The browser plays video without loading 3D models. The standalone HTML embeds the media and creates local playback URLs on demand.
 
-## Run and edit
-
-Use Node.js 22 or later and pnpm from the project root.
-
-```sh
-pnpm install --frozen-lockfile
-node build.mjs
-node serve.mjs
-```
-
-Open [the local showroom](http://127.0.0.1:4317/). Rebuild after editing. Only the contents of `dist/` are served. In a second terminal, with Google Chrome installed, run the checks and optionally make the standalone file.
-
-```sh
-mkdir -p Deliverables
-node offline.mjs "Deliverables/West Coast Motors.html"
-WCM_OFFLINE="Deliverables/West Coast Motors.html" node test.mjs
-```
-
 ## Render and export
 
-The site builds from the supplied media. The editable Peugeot scene and camera preset are in the local `Deliverables/7921047/` folder. Update the silent loop and poster in `public/films/7921047.mp4` and `7921047.webp`, and the full edit in `7921047-ignition.mp4`. The earlier Three.js Peugeot renderer would overwrite the new loop.
+The editable Peugeot scene and camera preset are in the local `Deliverables/7921047/` folder. Update the silent loop and poster in `public/films/7921047.mp4` and `7921047.webp`, and the full edit in `7921047-ignition.mp4`. The earlier Three.js Peugeot renderer would overwrite the new loop.
 
 For the three older orbits, use Google Chrome with WebGL 2 hardware acceleration and FFmpeg with libx264. Set `FFMPEG` to override the executable. These commands replace the corresponding movies and posters in `public/films/`. Landscape rendering also writes GLBs into `Deliverables/3D models/`.
 
@@ -73,11 +83,3 @@ Keep the model READMEs and `public/credits.txt` with the assets. The original an
 | Buyer forms, dealer view and local state | `src/Journey.jsx`, `src/Desk.jsx`, `src/main.jsx` |
 
 [Original eight-photo gallery sources](STOCK-SOURCES.md), [editorial photography](PHOTOGRAPHY.md) and [shot credits](public/credits.txt) identify the assets. The source package includes the prepared scene data, so no model download or inference service is needed to build or run the site.
-
-## What is live
-
-The optional distance check sends a postcode district to [Postcodes.io](https://postcodes.io/) and estimates straight-line distance. Telephone, email, directions, Instagram and dealer links open external services. These actions require connectivity. The showroom, catalogue, forms and desk can work offline in the standalone file.
-
-The GTS reservation and callback links open the dealer’s live pages. In the demo itself, enquiries, appointments, valuation requests, illustrative finance, reservations, saved cars and dealer edits stay in this browser. The desk has no authentication. Hosted and standalone copies have separate browser storage. No transaction, credit search, lender submission, message, live booking or dealer inventory sync takes place.
-
-Before any customer launch, confirm the dealer's stock and media rights, terms and finance disclosures. Add access controls, a shared server-side database with exclusive reservations, data retention controls, payment and messaging providers, approved finance and [Autotrader Connect](https://www.autotrader.co.uk/partners/retailer/platform/autotrader-connect) access, monitoring and recovery procedures. The private demo should never collect customer data.
