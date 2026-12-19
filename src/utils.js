@@ -21,7 +21,7 @@ export const selectCars = (cars, filters={}) => cars.filter(c=>{
   return terms.every(term=>fields.some(field=>field.startsWith(term)))
 
 })
-export const phone='tel:+441294443333', email='mailto:westcoastmotors2020@gmail.com',instagram='https://www.instagram.com/west_coastmotors/', map='https://www.google.com/maps/search/?api=1&query=West+Coast+Motors+Ltd+Carsehead+Old+Row+Dalry+KA24+4HZ'
+export const phone='tel:+441294443333', email='mailto:westcoastmotors2020@gmail.com',instagram='https://www.instagram.com/west_coastmotors/', map='https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=West+Coast+Motors+Ltd+Carsehead+Old+Row+Dalry+KA24+4HZ'
 export const carName = c=>[c.make,c.model].filter(Boolean).join(' ')
 export const enquiryHref = car=>{
   const title=[car.year,carName(car),car.registration||'Ref '+car.id].filter(Boolean).join(' ')

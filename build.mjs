@@ -31,7 +31,7 @@ for(const {src} of handovers){
 await rm('dist',{force:true,recursive:true})
 await mkdir('dist/assets',{recursive:true})
 await mkdir('work/launch/cache',{recursive:true})
-for(const file of ['team-ollie.webp','team-jamie.webp','team-chris.webp','team-alan.webp','dm.woff2','DM-Sans-LICENSE.txt','west-coast.webp','west-coast-motors.jpg','dalry-forecourt.webp','porsche-interior.webp','porsche-exterior.webp']){
+for(const file of ['west-coast-uk.svg','team-ollie.webp','team-jamie.webp','team-chris.webp','team-alan.webp','dm.woff2','DM-Sans-LICENSE.txt','west-coast.webp','west-coast-motors.jpg','dalry-forecourt.webp','porsche-interior.webp','porsche-exterior.webp']){
  await copyFile('public/assets/'+file,'dist/assets/'+file)
 }
 sharp.concurrency(1)

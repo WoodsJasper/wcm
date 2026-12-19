@@ -80,6 +80,7 @@ try{
   await go('/')
   await fit('Home '+width)
   await shot('home-'+width)
+  assert.equal(await p.locator('.uk-map img').count(),1)
   for(const name of ['Land Rover Defender 110','Peugeot 206 GTi 180','Porsche 911 Carrera 4 GTS']){
    await btn('Show '+name).click()
    await fit('Featured '+width)
@@ -139,9 +140,15 @@ try{
   await p.locator('.wi-rail .wi-save').first().click()
   await p.locator('.wi-card .wi-save').click()
   assert(await p.getByText('Your shortlist is empty').isVisible())
-  if(width<900){await btn('Open menu').click();await p.locator('.mobile-menu').getByText('Contact',{exact:true}).click();await p.locator('.contact-grid').waitFor()}
+  if(width<900){await btn('Open menu').click();await p.locator('.mobile-menu').getByText('Contact',{exact:true}).click();await p.locator('.uk-visit').waitFor()}
   for(const path of ['/contact/','/about/','/finance/','/sell/','/part-exchange/','/reviews/','/customers/','/help/','/privacy/','/car/8455851/']){
    await go(path);await fit(path+' '+width)
+   if(path==='/contact/'){
+    const directions=new URL(await p.locator('.uk-map').getAttribute('href'))
+    assert.equal(directions.href,await p.locator('.uk-location .btn').getAttribute('href'))
+    assert.match(directions.searchParams.get('destination'),/Dalry KA24 4HZ/)
+    await p.locator('.uk-map img').evaluate(i=>i.decode())
+   }
    if(width===390&&path.includes('8455851'))await shot('poa')
    if([1440,390].includes(width)&&!path.includes('car/')){
     await shot(path.split('/')[1]+'-'+width)
