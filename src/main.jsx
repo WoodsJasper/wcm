@@ -22,10 +22,7 @@ const makeDemo=()=>({
 function loadState(){try{const s=JSON.parse(localStorage.getItem(key));if(s?.edits&&Array.isArray(s.saved)&&Array.isArray(s.leads))return s}catch{}return null}
 function route(){return location.hash.replace(/^#\/?/,'')}
 function Brand(){return <a href="#/" className="wordmark" aria-label="West Coast Motors home">
-  <svg viewBox="0 0 171 32" aria-hidden="true" fill="currentColor"><path d="M0 1h12l1 19L26 1h11l1 19L51 1h13L42 31H28l-.9-15.7L16.5 31H3z"/>
-  <path d="M64 10C68 3 72 1 81 1h32l-5 9H81c-3 0-4 1-5.6 4L73 18c-1.3 2.2-.5 4 2.4 4h27L97 31H68c-10 0-13-5-9-12z"/>
-  <path d="M117 1h16l1.9 16.4L155 1h16l-17.5 30h-12l9.4-16.3L131.8 31h-6.9l-2.4-16.4L113 31h-13z"/></svg>
-  <span>West Coast Motors</span>
+  <img src={asset('./assets/west-coast-motors.jpg')} alt="West Coast Motors"/>
 </a>}
 const links=[['','Showroom'],['cars','All cars'],['sell','Sell your car'],['finance','Finance'],['about','About us'],['contact','Contact']]
 function Header({page,saved,open}){
@@ -120,7 +117,7 @@ function Guide({page,open}){
  <h3>Using this demonstration</h3><p>Use fictional data. Saved cars, vehicle changes and sample enquiries are kept in local storage in this browser. Anyone using this browser profile can view them in the dealer desk. Reset the demo there to remove them. No payment, finance application or message is submitted to the dealership.</p>
  <h3>External services</h3><p>The optional distance check sends a postcode area to <a href="https://postcodes.io/">Postcodes.io</a>. Map, Instagram, telephone and email links open real external services. No advertising or behavioural tracking is built into the demo.</p>
  <p>Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026.</p>
- <h3>Showroom and stock</h3><p>The virtual space is an interpretation of the Dalry industrial site. The four camera sequences use depth estimates and photographs of the advertised vehicles. The lighting, room and camera positions are illustrative. Use the listing photos to inspect individual vehicles. Stock and photographs come from <a href="https://www.wcmotors.co.uk/">West Coast Motors</a> and its syndicated listings. Specifications, prices and availability are illustrative.</p>
+ <h3>Showroom and stock</h3><p>The virtual space is an interpretation of the Dalry industrial site. The films show 3D recreations of the four advertised cars. We built the 206 from dealer photographs and adapted three licensed vehicle models. Bodywork, lettering and cabin details are approximate. Use the listing photos to inspect individual vehicles. Stock and photographs come from <a href="https://www.wcmotors.co.uk/">West Coast Motors</a> and its syndicated listings. Specifications, prices and availability are illustrative.</p>
  <p><a href={window.__WCM?.credits||"./credits.txt"} target="_blank" rel="noreferrer">Photography and 3D credits</a></p></>:<>{faq.map(([q,a])=><details key={q}><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}<button className="btn" onClick={()=>open('contact')}>Ask a question</button></>}</section>
 }
 function App(){

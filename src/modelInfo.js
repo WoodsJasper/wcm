@@ -1,8 +1,40 @@
-// Approximate scale for the projected photographs in the Dalry bay, in metres.
+// Dealership gallery stills used only in the car picker. Films are rendered in studio/.
 export const models={
- '8439397':{length:4.49},
- '7921047':{length:3.85},
- '8430836':{length:4.26},
- '8361107':{length:5.02}
+  "7921047": {
+    "id": "7921047-08",
+    "rect": [
+      0.04141,
+      0.21875,
+      0.92031,
+      0.62813
+    ]
+  },
+  "8361107": {
+    "id": "8361107-02",
+    "rect": [
+      0.03125,
+      0.14896,
+      0.88984,
+      0.75
+    ]
+  },
+  "8430836": {
+    "id": "8430836-03",
+    "rect": [
+      0.01563,
+      0.13854,
+      0.95391,
+      0.72188
+    ]
+  },
+  "8439397": {
+    "id": "8439397-03",
+    "rect": [
+      0.01797,
+      0.24063,
+      0.95937,
+      0.54167
+    ]
+  }
 }
 export const featuredIds=['8439397','7921047','8430836','8361107']

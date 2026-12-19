@@ -1,14 +1,13 @@
 import React,{useEffect,useState,useRef,useLayoutEffect} from 'react'
-import {Heart,Pause,Play,ChevronLeft,ChevronRight,Expand,Shrink,Grid2X2,Camera,Rotate3D,Images,Clapperboard,CarFront} from 'lucide-react'
-import {money,monthly,mi,go,carName,pad} from './utils.js'
-import {featuredIds} from './modelInfo.js'
-import shots from './shots.json'
-import {createStage} from './stage.js'
+import {Heart,Pause,Play,Expand,Shrink,Grid2X2,RotateCcw} from 'lucide-react'
+import {money,monthly,mi,carName,pad} from './utils.js'
+import {featuredIds,models} from './modelInfo.js'
 import './showroom.css'
 const asset=url=>window.__WCM?.[url]||url
-const shotLabel=['Front three-quarter','Rear three-quarter','Front','Detail','Profile','Opposite side','Interior','Wide']
+const portrait='(max-width: 760px) and (orientation: portrait)'
+const reduce='(prefers-reduced-motion: reduce)'
 function Thumb({car}){
- const {id,rect:[x,y,w,h]}=shots[car.id][0]
+ const {id,rect:[x,y,w,h]}=models[car.id]
  return <span className="show-thumb" style={{'--ratio':w/(h*.75)}}><span style={{width:100/w+'%',height:100/h+'%',left:-x/w*100+'%',top:-y/h*100+'%',backgroundImage:'url('+asset('./shots/'+id+'-small.webp')+')',maskImage:'url('+asset('./shots/'+id+'-mask.webp')+')'}}/></span>
 }
 export default function Showroom(props){
@@ -18,34 +17,52 @@ export default function Showroom(props){
 }
 function Carousel({selection,focus,onFocus,saved,toggle,open}){
  const selected=Math.max(0,selection.findIndex(c=>c.id===focus))
- const car=selection[selected]
- const [play,setPlay]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData)
- const [full,setFull]=useState(false),[shot,setShot]=useState(0),[duration,timing]=useState(9)
- const [shown,setShown]=useState(''),[offline,setOffline]=useState(location.protocol==='file:'&&!window.__WCM)
- 
- const canvas=useRef(null),engine=useRef(null),drag=useRef(),frame=useRef(null)
- const pick=inc=>{const next=selection[(selected+inc+selection.length)%selection.length];onFocus(next.id)}
- const step=inc=>{if(offline)setShot(i=>(i+inc+8)%8);else engine.current?.advance(inc)}
+ const car=selection[selected],chosen=saved.includes(car.id)
+ const [phone,setPhone]=useState(()=>matchMedia(portrait).matches)
+ const [play,setPlay]=useState(()=>!matchMedia(reduce).matches&&!navigator.connection?.saveData)
+ const [full,setFull]=useState(false),[visible,setVisible]=useState(!document.hidden)
+ const [failed,error]=useState(''),[loaded,ready]=useState('')
+ const film='./films/'+car.id+(phone?'-phone':'')
+ const missing=failed===film
+ const frame=useRef(null),video=useRef(null),drag=useRef(null),progress=useRef(null)
+ const pick=inc=>onFocus(selection[(selected+inc+selection.length)%selection.length].id)
+ function restart(){
+  if(missing)error('')
+  if(video.current)video.current.currentTime=0
+  setPlay(true)
+ }
+ useEffect(()=>{
+  const mq=matchMedia(portrait),rm=matchMedia(reduce)
+  const size=()=>setPhone(mq.matches),motion=()=>{if(rm.matches)setPlay(false)}
+  let within=true
+  const check=()=>setVisible(within&&!document.hidden)
+  const io=new IntersectionObserver(([v])=>{within=v.isIntersecting;check()})
+  io.observe(frame.current)
+  document.addEventListener('visibilitychange',check)
+  mq.addEventListener('change',size);rm.addEventListener('change',motion)
+  return()=>{io.disconnect();document.removeEventListener('visibilitychange',check);mq.removeEventListener('change',size);rm.removeEventListener('change',motion)}
+ },[])
  useLayoutEffect(()=>{
-  if(offline)return
-  try{
-   const e=createStage(canvas.current,{ready:id=>setShown(id),fail:()=>setOffline(true),onShot:(i,d)=>{setShot(i);timing(d)}})
-   engine.current=e;e.play(play)
-   return ()=>{e.destroy();engine.current=null}
-  }catch(e){console.warn('Showing still photography',e.message);setOffline(true)}
- },[offline])
- useEffect(()=>{if(!offline)engine.current?.change(car);setShot(0);timing(9)},[car.id,offline])
- useEffect(()=>{engine.current?.play(play)},[play,offline])
- useEffect(()=>{if(offline&&play){const timeout=setTimeout(()=>step(1),5500);return()=>clearTimeout(timeout)}},[play,shot,car.id,offline])
+  if(progress.current)progress.current.style.transform='scaleX(0)'
+  ready('')
+ },[film])
+ useEffect(()=>{
+   const el=video.current
+   if(!el)return
+   let current=true
+   if(play&&visible){
+    el.muted=true
+    el.play()?.catch(e=>{if(current&&e.name!=='AbortError')setPlay(false)})
+   }else el.pause()
+   return()=>{current=false;el.pause()}
+ },[film,play,visible,missing])
  useLayoutEffect(()=>{
-  engine.current?.full(full)
   if(!full)return
   const root=document.documentElement,old=root.style.overflow;root.style.overflow='hidden'
   const focusReturn=document.activeElement
-  const viewport=frame.current
   const outside=[...document.querySelectorAll('.topbar,.footer,.skip,main> :not(.garage)')]
   outside.forEach(node=>node.inert=true)
-  viewport?.querySelector('.screen-btn')?.focus({preventScroll:true})
+  frame.current?.querySelector('.screen-btn')?.focus({preventScroll:true})
   return()=>{root.style.overflow=old;outside.forEach(node=>node.inert=false);focusReturn?.focus?.({preventScroll:true})}
  },[full])
  useEffect(()=>{
@@ -57,27 +74,26 @@ function Carousel({selection,focus,onFocus,saved,toggle,open}){
     e.preventDefault();controls[(pos+(e.shiftKey?-1:1)+controls.length)%controls.length]?.focus();return
    }
    if(document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||frame.current?.getBoundingClientRect().bottom<100)return
-   
-   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const inc=e.key==='ArrowRight'?1:-1;full?step(inc):pick(inc)}
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(e.key==='ArrowRight'?1:-1)}
    if(e.code==='Space'&&e.target===document.body){e.preventDefault();setPlay(p=>!p)}
   }
   window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)
  })
- function down(e){if(e.button!==0)return;drag.current={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId);engine.current?.start()}
- function move(e){if(!drag.current)return;engine.current?.scrub((e.clientX-drag.current.x)/Math.max(260,window.innerWidth)*.48)}
+ function down(e){if(e.button!==0||!e.isPrimary)return;drag.current={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId)}
  function up(e){if(!drag.current)return
-  const dx=e.clientX-drag.current.x,dy=e.clientY-drag.current.y
-  drag.current=null;engine.current?.end();engine.current?.scrub(0)
+  const dx=e.clientX-drag.current.x,dy=e.clientY-drag.current.y;drag.current=null
   if(e.type==='pointercancel')return
-  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.15){step(dx<0?1:-1)}
-  else if(Math.abs(dx)<5&&Math.abs(dy)<5)step(1)
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.2)pick(dx<0?1:-1)
+  else if(Math.abs(dx)<6&&Math.abs(dy)<6)missing?restart():setPlay(v=>!v)
  }
- const chosen=saved.includes(car.id)
- const real=offline?car.images[shot%car.images.length]:null
- return <section className={'garage'+(full?' cinema':'')+(offline?' limited':'')+(shot===3||shot===6?' macro':'')} ref={frame} aria-label="Interactive showroom">
- <div className="stage" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-   <canvas ref={canvas} className={shown===car.id&&!offline?'loaded':''} aria-label={carName(car)+' showroom camera'} />
-   {offline?<img className="still-shot" key={real} src={real} alt={carName(car)}/>:shown!==car.id&&<div className="loading-car"><Thumb car={car}/></div>}
+ return <section className={'garage'+(full?' cinema':'')+(phone?' portrait':'')+(missing?' limited':'')} ref={frame} aria-label="Cinematic showroom">
+ <div className="stage" onPointerDown={down} onPointerUp={up} onPointerCancel={up}>
+   <div className="film-window" key={film}>
+   <img className={'film-poster'+(loaded===film?' loaded':'')} fetchPriority="high" draggable="false" src={asset(film+'.jpg')} alt={carName(car)+' in the Dalry showroom'} onError={e=>{e.currentTarget.onerror=null;if(!e.currentTarget.dataset.backup){e.currentTarget.dataset.backup=1;e.currentTarget.src=asset(car.images[0])}}}/>
+   {!missing&&<video ref={video} aria-label={carName(car)+' · 3D recreation'} muted playsInline loop disablePictureInPicture controlsList="nodownload" preload={play&&visible?'auto':'none'} src={asset(film+'.mp4')} poster={asset(film+'.jpg')}
+     onPlaying={()=>ready(film)} onError={()=>{error(film);setPlay(false)}}
+     onTimeUpdate={e=>{const v=e.currentTarget;if(progress.current&&v.duration)progress.current.style.transform='scaleX('+v.currentTime/v.duration+')'}}/>}
+   </div>
  </div>
  <div className="garage-shade"/>
  {!full&&<div className="featured-copy" key={car.id} aria-live="polite">
@@ -90,16 +106,15 @@ function Carousel({selection,focus,onFocus,saved,toggle,open}){
  </div>}
  {full&&<div className="cinema-name"><p className="make"><i/>{car.make}</p><strong>{car.model}</strong></div>}
  <div className="camera-tools">
-   <div className="angle-name">{offline?'Gallery':shot===3&&car.id==='7921047'?'Rally graphics':shotLabel[shot]}</div>
-   <button aria-label="Previous camera angle" title="Previous angle" onClick={()=>step(-1)}><ChevronLeft/></button>
-   <button className="pause-shot" aria-label={play?'Pause camera':'Play camera'} title={play?'Pause camera':'Play camera'} onClick={()=>setPlay(!play)}>{play?<Pause size={15} fill="currentColor"/>:<Play size={15} fill="currentColor"/>}</button>
-   <button aria-label="Next camera angle" title="Next angle" onClick={()=>step(1)}><ChevronRight/></button>
+   <span className="angle-name">{missing?'Film unavailable':'3D recreation'}</span>
+   <span className="film-track" aria-hidden="true"><i ref={progress}/></span>
+   <button className="pause-shot" aria-label={missing?'Retry film':play?'Pause film':'Play film'} onClick={()=>missing?restart():setPlay(v=>!v)}>{missing?<RotateCcw size={16}/>:play?<Pause size={15} fill="currentColor"/>:<Play size={15} fill="currentColor"/>}</button>
    <button className="screen-btn" aria-label={full?'Exit cinema view':'Cinema view'} title={full?'Exit cinema view':'Cinema view'} onClick={()=>setFull(!full)}>{full?<Shrink size={19}/>:<Expand size={19}/>}</button>
  </div>
  {!full&&<div className="car-rail wrap">
-   <div className="rail-meta"><div><span>{offline?'Featured cars':'Virtual showroom'}</span><span className="rail-count">{pad(selected+1)} <span>/</span> {pad(selection.length)}</span></div><a href="#/cars"><Grid2X2 size={16}/>All stock</a></div>
+   <div className="rail-meta"><div><span>Virtual showroom</span><span className="rail-count">{pad(selected+1)} <span>/</span> {pad(selection.length)}</span></div><a href="#/cars"><Grid2X2 size={16}/>All stock</a></div>
    <div className="cars-row" style={{'--count':selection.length}}>
-    {selection.map(c=><button key={c.id} className="rail-choice" onClick={()=>{if(c.id===car.id){if(offline)setShot(0);else engine.current?.advance(-shot)}else onFocus(c.id)}} aria-label={'Show '+carName(c)} aria-pressed={c.id===car.id}>
+    {selection.map(c=><button key={c.id} className="rail-choice" onClick={()=>c.id===car.id?restart():onFocus(c.id)} aria-label={'Show '+carName(c)} aria-pressed={c.id===car.id}>
      <Thumb car={c}/><span className="rail-label"><span>{c.make}</span><b>{c.model}</b></span>
     </button>)}
    </div>

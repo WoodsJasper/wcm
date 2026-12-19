@@ -1,8 +1,15 @@
 import { build } from 'esbuild'
 import { mkdir,cp,rm,readFile,writeFile } from 'node:fs/promises'
 import {stock} from './src/stock.js'
+import {featuredIds,models} from './src/modelInfo.js'
 import {access} from 'node:fs/promises'
 for(const car of stock) for(const img of car.images) await access('public/'+img)
+for(const id of featuredIds){
+ if(!stock.some(car=>car.id===id))throw Error('Missing featured vehicle '+id)
+ for(const variant of ['','-phone'])for(const ext of ['.mp4','.jpg'])await access('public/films/'+id+variant+ext)
+ for(const kind of ['mask','small'])await access('public/shots/'+models[id].id+'-'+kind+'.webp')
+}
+await rm('dist',{force:true,recursive:true})
 await mkdir('dist',{recursive:true})
 await cp('public','dist',{recursive:true})
 await build({entryPoints:['src/main.jsx'],bundle:true,external:['./assets/*'],minify:true,format:'iife',target:['es2021','safari15'],outfile:'dist/showroom.js',define:{'process.env.NODE_ENV':'"production"'},legalComments:'eof',logLevel:'warning'})

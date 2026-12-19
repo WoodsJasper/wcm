@@ -7,12 +7,15 @@ import {stock}from'./src/stock.js'
 import {monthly,selectCars}from'./src/utils.js'
 import {featuredIds}from'./src/modelInfo.js'
 import {pathToFileURL} from 'node:url'
-const shots=JSON.parse(fs.readFileSync('./src/shots.json'))
+
 assert.equal(monthly(12000,0,12,0),1000)
 assert.equal(stock.length,new Set(stock.map(c=>c.id)).size)
 assert.equal(selectCars(stock,{make:'Peugeot',max:20000})[0].id,'7921047')
 for(const car of stock){for(const file of car.images)assert(fs.existsSync('dist/'+file))}
-for(const id of featuredIds){assert(stock.some(c=>c.id===id));assert.equal(shots[id].length,7);for(const [i,s]of shots[id].entries()){for(const ext of i<5?['.webp','-shape.webp']:['.webp'])assert(fs.existsSync('dist/shots/'+s.id+ext))}}
+for(const id of featuredIds){
+ assert(stock.some(c=>c.id===id))
+ for(const suffix of ['','-phone'])for(const ext of ['.mp4','.jpg'])assert(fs.statSync('dist/films/'+id+suffix+ext).size>10000)
+}
 let port=String(14800+Math.floor(Math.random()*600))
 let child=spawn(process.execPath,['serve.mjs'],{env:{...process.env,PORT:port}})
 let b
@@ -31,7 +34,34 @@ const go=async hash=>{await p.goto(local+'#/'+hash);await p.waitForTimeout(120)}
 const shot=async name=>{if(!process.env.WCM_QA)return;await p.waitForTimeout(250);await p.screenshot({path:process.env.WCM_QA+'/'+name+'.jpg',quality:90})}
 const fit=async label=>assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth+1),label)
 await p.goto(local)
-await p.waitForSelector('.loaded,.limited')
+await p.waitForFunction(()=>document.querySelector('.film-poster')?.naturalWidth>0)
+assert(await p.locator('video').evaluate(v=>v.paused))
+for(const width of [1440,390]){
+ await p.setViewportSize({width,height:width===390?844:900})
+ for(const id of featuredIds){
+  await go('showroom/'+id)
+  const v=p.locator('.garage video')
+  const path=id+(width===390?'-phone':'')+'.mp4'
+  assert((await v.getAttribute('src')).endsWith(path))
+  await get('Play film').click()
+  await p.waitForFunction(()=>document.querySelector('video')?.currentTime>.05)
+  const meta=await v.evaluate(v=>[v.duration,v.videoWidth,v.videoHeight,v.muted,v.loop,v.playsInline])
+  assert.equal(meta[0],28);assert.equal(meta[1]>meta[2],width>390);assert(meta.slice(3).every(Boolean))
+  await get('Pause film').click()
+  await p.waitForFunction(()=>document.querySelector('video').paused)
+ }
+}
+for (const [width,height] of [[568,320],[667,375],[844,390],[926,428]]){
+ await p.setViewportSize({width,height})
+ await go('showroom/8361107')
+ await p.waitForFunction(()=>document.querySelector('video').src.endsWith('8361107.mp4'))
+ const [film,details,playback,buy]=await p.evaluate(()=>['.film-window','.garage-specs','.camera-tools','.hero-act'].map(s=>document.querySelector(s).getBoundingClientRect().toJSON()))
+ assert(playback.bottom<=height&&buy.bottom<=height,'Landscape controls clipped at '+width)
+ assert(film.x+film.width*.15>details.right,'Landscape text overlaps vehicle at '+width)
+ await fit('landscape '+width)
+}
+await p.setViewportSize({width:1440,height:900})
+await go('showroom/8439397')
 await get('Show Peugeot 206 GTi 180').click()
 await p.waitForSelector('.featured-copy h1:text("206 GTi 180")')
 await p.waitForTimeout(300)
@@ -96,11 +126,13 @@ for(const width of [320,390,768,1024,1536]){
 }
 if(process.env.WCM_OFFLINE){
  const file=pathToFileURL(process.env.WCM_OFFLINE).href
- await p.goto(file);await p.waitForSelector('.garage canvas.loaded');await get('Show Peugeot 206 GTi 180').click();await p.waitForTimeout(500)
+ await p.goto(file);await p.waitForSelector('.garage video');await get('Show Peugeot 206 GTi 180').click();await p.waitForTimeout(500)
+ await get('Play film').click()
+ await p.waitForFunction(()=>document.querySelector('video')?.currentTime>.1)
  await shot('offline')
  await p.locator('.hero-act a').click();await p.waitForSelector('.wv-stage img')
  assert(await p.locator('.wv-stage img').evaluate(i=>i.naturalWidth>0))
 }
 assert.deepEqual(issues,[])
-console.log('PASS • inventory, 28 camera views, navigation, comparison, gallery, finance, cross-tab reservation, dealer release, 55 route and width checks.')
+console.log('PASS • inventory, 8 continuous portrait and landscape films, navigation, comparison, gallery, finance, cross-tab reservation, dealer release, 55 route and width checks and 4 phone landscape checks.')
 }finally{await b?.close();child.kill()}

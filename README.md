@@ -5,7 +5,7 @@ A private, interactive demonstration of a dealership in Dalry, Ayrshire. The cat
 ## A two-minute tour
 
 1. Open the hosted site or double-click **West Coast Motors.html** in the supplied Deliverables folder. A full desktop browser works best for the single-file copy. On a phone, use the hosted version.
-2. Choose the **Peugeot 206 GTi 180**. Enter **Cinema view** and swipe through the camera angles to see the decals and interior. The car selector changes cars. The arrows beside Play change the camera. Press Escape to leave Cinema view.
+2. Choose the **Peugeot 206 GTi 180**. Enter **Cinema view** to see the entire camera move. Use the car selector, swipe left or right, or use the arrow keys to change cars. Play and pause work in both modes. Press Escape to leave Cinema view. Choose **View car** for the original gallery.
 3. Choose **All cars**, set a budget, save two cars and compare them. Open the Golf R and change the deposit or term to see the monthly illustration update.
 4. Simulate the £250 reservation using the sample details. Copy the reference, then open **Dealer desk** from the footer in the same browser. Open the reservation and release it. Return to the car to check its availability.
 5. In the desk, try changing a price or moving an enquiry through the pipeline. Reset the demo when finished.
@@ -14,11 +14,18 @@ Direct routes include `#/showroom/7921047` for the Peugeot, `#/cars` for the cat
 
 ## The vehicles and building
 
-The [Dalry floor plan](Dalry%20showroom%20map.svg) and [walk-through notes](Dalry%20showroom%20map.md) distinguish observed details from estimates. The stage recreates the aisle, parked cars, wall finishes, signage and roof structure in Three.js. Dimensions, lighting and the featured car's position are artistic estimates.
+The [Dalry floor plan](Dalry%20showroom%20map.svg) and [walk-through notes](Dalry%20showroom%20map.md) distinguish observed details from estimates. The animated set places one stationary car in the centre of the empty building. The masonry, steel posts, roof pitch, shutters, white strips and entrance take their cues from the dealer’s two Instagram posts. The room size, hidden details, reception furniture, lighting and camera positions are estimates. The logo is the West Coast Motors profile artwork.
 
-The 911 Carrera S, 206 GTi 180 WRC replica, Golf R and Defender 110 each use seven views of the advertised car. A short sequence combines photographic detail shots with camera motion over textured geometry. Relative depth inferred from the exterior photographs lets the camera move a little while preserving the actual paint, wheels and graphics. This limits the view to photographed angles. Some edges and shadows can look imperfect. A freely rotatable model would require more capture.
+Each film is one continuous 28-second camera orbit. The four original still sets provided 131 references, including detail views and interiors. Apple Object Capture was tested on each exterior set. The changing reflections, gaps in viewpoints and amount of visible ground left distortions in the reconstructed shells. The raw scans are retained for comparison only.
 
-The stage pauses off screen and supports reduced motion. Devices without WebGL use the listing photographs. The separate 41-second silent MP4 was captured from the same scene. The website does not download that movie.
+- [Peugeot 206 GTi 180](studio/peugeot/README.md) uses original cross sections, hand-drawn asymmetrical livery, two lamp references, twin wing and simplified competition cabin.
+- [Porsche 911 Carrera S](studio/porsche/README.md) uses a licensed Carrera 4S base with different wheels, brakes, lamps, plates, badges and side script. The width of the rear arches is approximate.
+- [Volkswagen Golf R](studio/golf/README.md) adapts a Golf 7 shell. Some Mk7.5 R bumper contours, panels and lights differ from the advertised car.
+- [Land Rover Defender 110](studio/defender/README.md) uses a licensed 110 base with bronze finish, roof lip, dark wheels, badges and trim matched to the dealer photographs.
+
+Use the listing images to inspect equipment, condition and fine detail. The film assets are exterior visualisations. They cannot establish a vehicle’s physical dimensions or condition. The standalone models have no opening doors or articulated suspension. The studio supplies reflections and shadows, so a GLB viewer with different lighting will give a different result.
+
+The hosted site plays the selected silent H.264 file inline. The desktop master is 1,728 × 1,080 and the portrait version is independently framed at 864 × 1,296. Both run at 30 frames per second. Each has a matching poster for browsers that limit autoplay or request reduced motion. Playback pauses off screen and when the tab is hidden. The app uses the browser’s video player and never loads the 3D files. The offline HTML embeds the films and decodes them into local video URLs on demand.
 
 ## Run and edit
 
@@ -38,14 +45,28 @@ node offline.mjs "Deliverables/West Coast Motors.html"
 WCM_OFFLINE="Deliverables/West Coast Motors.html" node test.mjs
 ```
 
-With the local server running and FFmpeg on PATH, `node render-film.mjs` renders the MP4 again. Set the FFMPEG environment variable to use a specific executable. The renderer replaces the film in Deliverables.
+## Render and export
+
+The website builds directly from the supplied files. To change the cars or scene, first install Google Chrome and FFmpeg with libx264. Use a machine with WebGL 2 hardware acceleration and run these commands separately. Set the FFMPEG environment variable to choose a specific executable.
+
+```sh
+node studio/render.mjs test peugeot
+node studio/render.mjs phoneTest peugeot
+node studio/render.mjs film porsche peugeot golf defender
+node studio/render.mjs portrait porsche peugeot golf defender
+node build.mjs
+```
+
+The first two commands create eight preview frames in work/director. The film modes replace the corresponding movies and posters in public/films. Landscape also writes GLBs into Deliverables/3D models. Run `node studio/render.mjs export` to export just the cars. Keep each model’s README and public/credits.txt with the assets. The original and adapted Porsche model are licensed under CC BY-SA 4.0. The Golf and Defender donors are CC BY 4.0. Photographs, logos and third-party marks retain their separate rights.
 
 | Change | Files |
 | --- | --- |
 | Stock, specifications and photo galleries | `src/stock.js`, `public/cars/` |
-| Camera moves, showroom geometry, scale | `src/stage.js`, `src/modelInfo.js` |
-| Calibrated shots, depth data, textures | `src/shots.json`, `src/geometry.json`, `public/shots/` |
-| Selection, swipes, playback | `src/Showroom.jsx`, `src/showroom.css` |
+| 3D vehicle assembly | `studio/<car>/car.js`, with per-car README |
+| Room, lighting, reflections, shadows | `studio/dalry.js`, `studio/soft-shadows.js` |
+| Camera path, lens effects, encoding | `studio/director.js`, `studio/optics.js`, `studio/render.mjs` |
+| Gallery provenance and experimental photogrammetry | `studio/photo-references.json`, `studio/reconstruct.swift` |
+| Selection, swipes, playback | `src/Showroom.jsx`, `src/showroom.css`, `src/modelInfo.js` |
 | Search, comparison, car pages | `src/Inventory.jsx`, `src/Vehicle.jsx` |
 | Buyer forms, dealer view and local state | `src/Journey.jsx`, `src/Desk.jsx`, `src/main.jsx` |
 
@@ -61,6 +82,6 @@ Before any customer launch, confirm the dealer's stock and media rights, terms a
 
 ## Verification
 
-The browser checks cover the inventory, galleries, comparison, finance, reservation, release, cross-tab updates and 55 page and width combinations from 320 to 1,536 pixels. An independent Chrome review also exercised the single-file version with WebGL enabled and disabled. Physical phones and Safari remain unverified.
+Automated Chrome checks cover all eight movies, playback controls, reduced motion, the inventory, galleries, comparison, finance, reservation, release, cross-tab updates and 55 route and width combinations from 320 to 1,536 pixels. Additional viewport checks cover short landscape phones. Physical phones and Safari remain unverified.
 
-The [project plan](Showroom%20plan.md) records eight completed work items. Peak simultaneous helpers numbered three, alongside the lead.
+The [project plan](Showroom%20plan.md) describes the development and rendering stages. The production queue is in the local Deliverables folder.

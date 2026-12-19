@@ -1,6 +1,6 @@
 import {models} from './modelInfo.js'
 import React, {useLayoutEffect, useRef, useState} from 'react'
-import {Box, ChevronDown, ChevronLeft, ChevronRight, Heart, Search, SlidersHorizontal, X} from 'lucide-react'
+import {Clapperboard, ChevronDown, ChevronLeft, ChevronRight, Heart, Search, SlidersHorizontal, X} from 'lucide-react'
 import {carName, go, goCars, mi, money, monthly, options, selectCars} from './utils.js'
 import './inventory.css'
 
@@ -45,7 +45,7 @@ export function CarCard({car, saved, toggle, showroom, payment}) {
     </a>
     <Save {...{car,saved,toggle}}/>
     {showroom && models[car.id] && car.status !== 'sold' && <button type="button" className="wi-view"
-      aria-label={'View '+name+' in the 3D showroom'} onClick={()=>showroom(car)}><Box size={15}/> 3D view</button>}
+      aria-label={'View '+name+' in the cinematic showroom'} onClick={()=>showroom(car)}><Clapperboard size={15}/> Showroom film</button>}
   </article>
 }
 

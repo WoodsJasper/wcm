@@ -1,6 +1,6 @@
 import {models} from './modelInfo.js'
 import React, {useLayoutEffect, useRef, useState} from 'react'
-import {ArrowLeft, Box, Check, ChevronLeft, ChevronRight, Heart, Maximize2, Video, X} from 'lucide-react'
+import {ArrowLeft, Clapperboard, Check, ChevronLeft, ChevronRight, Heart, Maximize2, Video, X} from 'lucide-react'
 import {money, monthly, carName, mi, go} from './utils.js'
 import {CarCard} from './Inventory.jsx'
 import './vehicle.css'
@@ -132,7 +132,7 @@ export default function Vehicle({car,cars,saved,toggle,open,showroom,goBack}) {
   return <article className="wv-page wrap">
     <div className="wv-toolbar">
       <button onClick={goBack}><ArrowLeft size={18}/> Back</button>
-      {canView && <button className="wv-mobile-view" aria-label="View in 3D showroom" onClick={() => showroom(car)}><Box size={17}/> 3D showroom</button>}
+      {canView && <button className="wv-mobile-view" aria-label="Watch showroom film" onClick={() => showroom(car)}><Clapperboard size={17}/> Showroom film</button>}
       <button onClick={() => toggle(car.id)} aria-pressed={selected} aria-label={selected ? 'Remove from saved cars' : 'Save car'}>
         <Heart size={18} strokeWidth={1.7} fill={selected ? 'currentColor' : 'none'}/>{selected ? 'Saved' : 'Save'}
       </button>
@@ -142,7 +142,7 @@ export default function Vehicle({car,cars,saved,toggle,open,showroom,goBack}) {
         <Gallery car={car} key={car.id}/>
         <Summary car={car} open={open}/>
         {(available || canView) && <div className="wv-extras">
-          {canView && <button className="wv-desktop-view" onClick={() => showroom(car)}><Box size={19}/> View in 3D showroom</button>}
+          {canView && <button className="wv-desktop-view" onClick={() => showroom(car)}><Clapperboard size={19}/> Watch showroom film</button>}
           {available && <button onClick={() => open('enquire',car,{subject:'Personalised video'})}><Video size={19}/> Request a video</button>}
         </div>}
       </div>

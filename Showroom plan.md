@@ -4,18 +4,18 @@ Give a buyer looking at an £18,650 Golf R the experience of shopping for a £15
 
 ## What to build
 
-- **Make the car the centre of the page.** Open inside a 3D interpretation of the larger Dalry premises. Use a swipeable selector, an original WCM wordmark and an unobtrusive play and pause control. Change any asset that fails at phone size. Use actual dealer photography for inspection and link the [Instagram profile](https://www.instagram.com/west_coastmotors/).
+- **Make the car the centre of the page.** Open inside a 3D interpretation of the larger Dalry premises. Use a swipeable selector, the dealer’s original logo and an unobtrusive play and pause control. Change any asset that fails at phone size. Use actual dealer photography for inspection and link the [Instagram profile](https://www.instagram.com/west_coastmotors/).
 - **Make it easy to choose.** Let the buyer search by make, model or budget, save and compare, inspect real photos and specifications, and adjust an illustrative finance calculation.
 - **Let the buyer act.** Include a video request, enquiry, appointment, simulated reservation and part exchange. Explain what will happen before a buyer commits.
 - **Show the dealership’s side.** Give the dealer the same local stock and enquiry records. A price or availability change should appear back in the showroom.
 
 ## Cinematic showroom
 
-Four stock cars have a film sequence. The Porsche 911 Carrera S, Peugeot 206 GTi 180 WRC replica, Volkswagen Golf R and Land Rover Defender 110 must use their own advertised photographs. Retain visible registration plates, colours, wheels and fittings. Build textured surfaces using the visible geometry in the listing photos. Keep each camera move short enough that it never has to invent the side hidden from the lens. Show other stock in a fast catalogue.
+Four stock cars have a film sequence. The Porsche 911 Carrera S, Peugeot 206 GTi 180 WRC replica, Volkswagen Golf R and Land Rover Defender 110 must use their own advertised photographs. Retain visible registration plates, colours, wheels and fittings. Use full 3D assets matched to the photographed vehicles, with the remaining differences documented. Film one stationary car at a time with a 28-second orbit. Show other stock in a fast catalogue.
 
-The [showroom walk-through](https://www.instagram.com/p/DcwC3ogoSWE/) shows the central aisle, roof beams, horizontal lights, shutter and gravel lot. The [handover photo](https://www.instagram.com/p/DdHCdsGoNeL/) looks back towards the glazed entrance. Use these observations in the [floor plan](Dalry%20showroom%20map.md). The [Porsche film](https://www.youtube.com/watch?v=BqUl2mQBAWU&t=17s) informs the pace of the cuts and the balance of details and wider views. Do not include the reference footage or soundtrack.
+The [showroom walk-through](https://www.instagram.com/p/DcwC3ogoSWE/) shows the central aisle, roof beams, horizontal lights, shutter and gravel lot. The [handover photo](https://www.instagram.com/p/DdHCdsGoNeL/) looks back towards the glazed entrance. Use these observations in the [floor plan](Dalry%20showroom%20map.md). The [Porsche film](https://www.youtube.com/watch?v=BqUl2mQBAWU&t=17s) informs the slow camera movement and changes in viewing height. Do not include the reference footage or soundtrack.
 
-A mobile browser should load the first car before the rest. Stop rendering off screen, respect reduced motion, and use stills if graphics acceleration is unavailable. The showroom design and camera path are illustrative. A complete free orbit would require a more comprehensive capture of each vehicle.
+A mobile browser should load the first car before the rest. Serve separate portrait and landscape films, pause off screen, respect reduced motion and provide stills if autoplay is unavailable. Use cinematic playback only. The showroom design and camera path are illustrative. See the [production notes](README.md) for reconstruction choices, remaining differences and rendering instructions.
 
 ## A complete visit
 
@@ -25,7 +25,7 @@ Choose a car under £20,000. Save it, look through the gallery and adjust the de
 
 This is a private demonstration. State belongs to the current browser. No real orders, payments, lending decisions, application data, stock feeds or messages to the dealership. Before launch, confirm media rights, supplier contracts, finance wording, an authenticated shared database and exclusive reservation handling. [Autotrader Connect](https://www.autotrader.co.uk/partners/retailer/platform/autotrader-connect) requires access from the provider.
 
-## Work queue
+## Original website queue
 
 1. [x] Confirm dealer facts, brand direction and supplier boundaries.
 2. [x] Select the campaign assets and check the dealer galleries.

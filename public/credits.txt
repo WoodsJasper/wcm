@@ -11,8 +11,33 @@ An original interpretation of the Dalry showroom based on the visible interior i
 https://www.instagram.com/p/DcwC3ogoSWE/
 https://www.instagram.com/p/DdHCdsGoNeL/
 
-The four interactive sequences use projected photographs of each listed vehicle on meshes reconstructed with relative depth. Depth Anything V2 Small was run locally for geometry. No third-party car model or reference video is included.
-https://huggingface.co/onnx-community/depth-anything-v2-small
+The films show four stationary 3D models with a moving camera. The studio used WCM photographs as references and sampled specific details including lamps and door lettering. These are illustrative recreations. Verify all features against the original vehicles.
+
+West Coast Motors logo, interior and handover references
+https://www.instagram.com/west_coastmotors/
+
+3D models and film credits
+
+Peugeot 206 GTi 180 · Original 3D geometry and livery for this project. Dealer photos of the lamp reflectors and nose badge supplied the optical details.
+
+Volkswagen Golf R · Adapted from “Volkswagen Golf 7 how I would have it” by Daniel-YT. Reworked body, R trim, cabin, wheels, lighting, glazing, paint, exhausts and plates.
+https://sketchfab.com/3d-models/volkswagen-golf-7-how-i-would-have-it-f028f920528d47fc80a40c8bf1d8ca87
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Porsche 911 Carrera S · Adapted from “(FREE) Porsche 911 Carrera 4S” by Lionsharp Studios. The PlayCanvas source also credits Karol Miklas. Revised trim, paint, lettering, wheels, brakes, lamps, interior, glass, plates and rear treatment. Original and adapted model under CC BY-SA 4.0.
+https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf
+https://github.com/playcanvas/web-components/blob/main/examples/assets/models/porsche-911-carrera-4s.glb
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Land Rover Defender 110 · Adapted from “2021 Land Rover Defender 110” by David_Holiday. Reworked paint, wheels, glazing, cabin, roof lip, lights, side steps, badges and plates.
+https://sketchfab.com/3d-models/2021-land-rover-defender-110-26f042fcf1594890a529bfb41f0fae0d
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Room materials · Brick Wall 001 and Concrete Floor 02, Poly Haven, CC0
+https://polyhaven.com/a/brick_wall_001
+https://polyhaven.com/a/concrete_floor_02
+
+No endorsement by the artists, manufacturers or dealer is implied. Photography and brand marks remain with their respective owners.
 
 Editorial images on the service and about pages are from Unsplash under the Unsplash Licence.
 https://unsplash.com/license
@@ -25,7 +50,7 @@ https://unsplash.com/license
 Fonts
 DM Sans and Instrument Serif under the SIL Open Font License. See assets/DM-Sans-LICENSE.txt and assets/Instrument-Serif-LICENSE.txt.
 
-Listing views used to make the cinematic sequences
+Selected listing references
 
 Peugeot 206 GTi 180 · 7921047
 08.jpg Front left three-quarter from further back
